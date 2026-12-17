@@ -12,6 +12,8 @@ jobs:
     container: swift:6.0
     steps:
       - uses: actions/checkout@v4
+      - name: Script syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
       - name: Swift tests
         shell: bash
         run: |
@@ -48,6 +50,22 @@ jobs:
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             grep -E "error:" swift-build.log | sort -u | head -9 | while IFS= read -r line; do
+              echo "::error::${line:0:600}"
+            done
+          fi
+          exit "$status"
+      - name: Assemble and check the app bundle (ad-hoc signature)
+        shell: bash
+        run: |
+          set +e
+          SIGN_IDENTITY="-" OUT_DIR="$PWD/build" scripts/build-app.sh 0.0.0-ci 2>&1 | tee build-app.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -eq 0 ]; then
+            scripts/check-bundle.sh build/Dictation.app 2>&1 | tee check-bundle.log
+            status=${PIPESTATUS[0]}
+          fi
+          if [ "$status" -ne 0 ]; then
+            grep -E "error|failed" build-app.log check-bundle.log 2>/dev/null | sort -u | head -9 | while IFS= read -r line; do
               echo "::error::${line:0:600}"
             done
           fi
