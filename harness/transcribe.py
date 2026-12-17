@@ -96,6 +96,29 @@ def frames(samples: list, size: int = FRAME_SAMPLES) -> Iterator[list]:
         yield samples[i:i + size]
 
 
+def mic_frames(size: int = FRAME_SAMPLES) -> Iterator[list]:
+    """Live microphone via ALSA's arecord (16 kHz mono 16-bit), no Python audio library.
+    Ends when the iterator is closed or arecord stops (Ctrl+C in the caller)."""
+    import subprocess
+
+    proc = subprocess.Popen(
+        ["arecord", "-q", "-f", "S16_LE", "-r", str(SAMPLE_RATE), "-c", "1", "-t", "raw"],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    )
+    try:
+        assert proc.stdout is not None
+        while True:
+            raw = proc.stdout.read(size * 2)
+            if len(raw) < size * 2:
+                return
+            ints = array("h")
+            ints.frombytes(raw)
+            yield [v / 32768.0 for v in ints]
+    finally:
+        proc.terminate()
+        proc.wait()
+
+
 class NemoTranscriber:
     """Parakeet via NeMo on CUDA. Imports lazily; needs nemo_toolkit[asr]."""
 
@@ -145,9 +168,6 @@ def main(argv: list | None = None) -> None:
     p.add_argument("--commit-silence", type=float, default=1.0)
     args = p.parse_args(argv)
 
-    if args.mic:
-        raise SystemExit("--mic is not implemented yet (capture library still to be decided)")
-
     config = SegmenterConfig(preview_interval=args.preview_interval, commit_silence=args.commit_silence)
     live = sys.stdout.isatty()
 
@@ -163,8 +183,12 @@ def main(argv: list | None = None) -> None:
     pipe = Pipeline(NemoTranscriber(args.model), SileroVad(args.vad_threshold), config,
                     on_preview=on_preview, on_commit=on_commit)
     start = time.perf_counter()
-    for frame in frames(read_wav(args.wav)):
-        pipe.feed(frame)
+    source = mic_frames() if args.mic else frames(read_wav(args.wav))
+    try:
+        for frame in source:
+            pipe.feed(frame)
+    except KeyboardInterrupt:
+        pass
     pipe.stop()
     print(f"[{pipe.counts['commit']} commits, {pipe.counts['forced_split']} forced splits, "
           f"{pipe.counts['preview']} previews, {time.perf_counter() - start:.1f} s]", file=sys.stderr)

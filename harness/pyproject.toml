@@ -2,10 +2,13 @@
 name = "dictation-harness"
 version = "0.0.0"
 requires-python = ">=3.11"
-dependencies = []  # NeMo, Silero VAD etc. are added in P4
+dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest"]
+# Install torch first from the CUDA wheel index, e.g. for an RTX 50xx:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+models = ["nemo_toolkit[asr]", "silero-vad"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -91,3 +91,23 @@ def test_wer_basics():
 def test_corpus_wer_weights_by_words():
     # 1 error in 2 words + 0 errors in 8 words = 1/10, not the mean of 50 % and 0 %.
     assert corpus_wer([("a b", "a x"), ("c d e f g h i j", "c d e f g h i j")]) == pytest.approx(0.1)
+
+
+def test_mic_frames_uses_arecord(monkeypatch):
+    import io
+    import subprocess
+
+    import transcribe
+
+    calls = []
+
+    class FakeProc:
+        stdout = io.BytesIO(b"\x00\x40" * (FRAME_SAMPLES * 2 + 3))   # 2 full frames + remainder
+
+        def terminate(self): calls.append("terminate")
+        def wait(self): calls.append("wait")
+
+    monkeypatch.setattr(subprocess, "Popen", lambda cmd, **kw: (calls.append(cmd[0]), FakeProc())[1])
+    got = list(transcribe.mic_frames())
+    assert len(got) == 2 and got[0][0] == 0.5
+    assert calls == ["arecord", "terminate", "wait"]
