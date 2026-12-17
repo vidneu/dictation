@@ -1,0 +1,16 @@
+/* All user-facing text lives here (German). Every setting has a label and a help text. */
+
+"settings.model.label" = "Spracherkennungsmodell";
+"settings.model.help" = "Welches Modell Ihre Sprache in Text umwandelt. Parakeet v3 ist die Standardwahl. Das Modell lässt sich nur wechseln, solange keine Aufnahme läuft.";
+
+"settings.previewRate.label" = "Vorschau-Aktualisierung";
+"settings.previewRate.help" = "Wie oft der Vorschautext neu berechnet wird. Kürzer: Die Vorschau folgt Ihnen flüssiger, braucht aber mehr Rechenleistung. Länger: schont den Mac, die Vorschau springt etwas mehr. Der eingefügte Text ist in allen Stufen gleich genau.";
+
+"settings.launchAtLogin.label" = "Beim Anmelden starten";
+"settings.launchAtLogin.help" = "Startet die App automatisch, wenn Sie sich am Mac anmelden, damit das Diktieren sofort bereit ist.";
+
+"settings.commitSilence.label" = "Pause bis zum Einfügen";
+"settings.commitSilence.help" = "Wie lange Sie pausieren müssen, bevor der Satz eingefügt wird. Kürzer: Der Text erscheint schneller, aber längere Denkpausen können einen Satz zerteilen. Länger: Sätze bleiben zusammen, das Einfügen dauert etwas länger.";
+
+"settings.restoreDelay.label" = "Zwischenablage wiederherstellen nach";
+"settings.restoreDelay.help" = "Wie lange nach dem Einfügen gewartet wird, bevor Ihre ursprüngliche Zwischenablage zurückkommt. Zu kurz: Word fügt unter Umständen den alten Inhalt ein. Zu lang: Die Zwischenablage ist länger belegt.";

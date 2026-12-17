@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "id": "parakeet-v3",
+      "display_name": "Parakeet v3",
+      "repo": "FluidInference/parakeet-tdt-0.6b-v3-coreml",
+      "files": []
+    },
+    {
+      "id": "parakeet-ultra",
+      "display_name": "Parakeet Ultra",
+      "repo": null,
+      "files": []
+    }
+  ]
+}
