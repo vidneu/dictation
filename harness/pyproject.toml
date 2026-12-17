@@ -1,0 +1,11 @@
+[project]
+name = "dictation-harness"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = []  # NeMo, Silero VAD etc. are added in P4
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

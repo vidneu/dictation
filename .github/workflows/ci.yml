@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift tests
+        run: swift test
+      - name: Install Python
+        run: apt-get update && apt-get install -y python3 python3-pip python3-venv
+      - name: Python tests
+        working-directory: harness
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install pytest
+          .venv/bin/pytest
+
+  macos:
+    runs-on: macos-latest   # TODO: pin to match the Mac's Swift version (open question)
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift build -c release
