@@ -35,6 +35,21 @@ final class ModelCatalogTests: XCTestCase {
         XCTAssertEqual(c.spec(for: .parakeetV3)?.repo, "FluidInference/parakeet-tdt-0.6b-v3-coreml")
     }
 
+    func testBundledModelsShowAnApproximateSize() throws {
+        let c = try ModelCatalog.loadDefault(baseDirectory: base)
+        for id in ModelID.selectable {
+            let bytes = try XCTUnwrap(c.spec(for: id)?.displayBytes, "\(id)")
+            XCTAssertGreaterThan(bytes, 100_000_000)
+        }
+        XCTAssertEqual(c.spec(for: .parakeetUltra)?.repo, "FluidInference/parakeet-ultra-coreml")
+    }
+
+    func testDisplayBytesPrefersTheExactFileList() {
+        let spec = catalog().spec(for: .parakeetV3)!
+        XCTAssertEqual(spec.displayBytes, 120)
+        XCTAssertNil(catalog().spec(for: .parakeetUltra)?.displayBytes)
+    }
+
     func testEveryModelIDHasASpec() throws {
         let c = try ModelCatalog.loadDefault(baseDirectory: base)
         for id in ModelID.allCases { XCTAssertNotNil(c.spec(for: id), "\(id)") }

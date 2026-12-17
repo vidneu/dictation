@@ -4,12 +4,14 @@
       "id": "parakeet-v3",
       "display_name": "Parakeet v3",
       "repo": "FluidInference/parakeet-tdt-0.6b-v3-coreml",
+      "approximate_bytes": 483105645,
       "files": []
     },
     {
       "id": "parakeet-ultra",
       "display_name": "Parakeet Ultra",
-      "repo": null,
+      "repo": "FluidInference/parakeet-ultra-coreml",
+      "approximate_bytes": 632162964,
       "files": []
     }
   ]

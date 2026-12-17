@@ -3,6 +3,9 @@ import Foundation
 public enum ModelID: String, Codable, CaseIterable, Sendable {
     case parakeetV3 = "parakeet-v3"
     case parakeetUltra = "parakeet-ultra"
+
+    /// The models the user can pick (F11).
+    public static var selectable: [ModelID] { [.parakeetV3, .parakeetUltra] }
 }
 
 public struct ModelFile: Codable, Equatable, Sendable {
@@ -22,22 +25,29 @@ public struct ModelSpec: Codable, Equatable, Sendable {
     /// Every file a complete model needs. Empty until the real list is
     /// filled in (P6, once FluidAudio is pinned).
     public var files: [ModelFile]
+    /// Download size shown in the picker before the model is on disk.
+    public var approximateBytes: Int64?
 
     enum CodingKeys: String, CodingKey {
         case id
         case displayName = "display_name"
         case repo
         case files
+        case approximateBytes = "approximate_bytes"
     }
 
-    public init(id: ModelID, displayName: String, repo: String?, files: [ModelFile]) {
+    public init(id: ModelID, displayName: String, repo: String?, files: [ModelFile], approximateBytes: Int64? = nil) {
         self.id = id
         self.displayName = displayName
         self.repo = repo
         self.files = files
+        self.approximateBytes = approximateBytes
     }
 
     public var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
+
+    /// Exact size from the file list when there is one, else the approximate download size.
+    public var displayBytes: Int64? { files.isEmpty ? approximateBytes : totalBytes }
 }
 
 /// What is on disk for one model.

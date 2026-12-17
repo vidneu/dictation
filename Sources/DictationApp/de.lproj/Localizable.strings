@@ -14,3 +14,72 @@
 
 "settings.restoreDelay.label" = "Zwischenablage wiederherstellen nach";
 "settings.restoreDelay.help" = "Wie lange nach dem Einfügen gewartet wird, bevor Ihre ursprüngliche Zwischenablage zurückkommt. Zu kurz: Word fügt unter Umständen den alten Inhalt ein. Zu lang: Die Zwischenablage ist länger belegt.";
+
+/* Menu bar */
+"menu.start" = "Diktat starten";
+"menu.stop" = "Diktat beenden";
+"menu.settings" = "Einstellungen …";
+"menu.setup" = "Einrichtung …";
+"menu.quit" = "Beenden";
+"menu.update.available" = "Update verfügbar (%@)";
+"menu.update.building" = "Update wird erstellt …";
+"menu.update.waiting" = "Update wird nach der Aufnahme installiert";
+"menu.update.failed" = "Update fehlgeschlagen – Details anzeigen";
+"menu.update.rollback" = "Vorherige Version wiederherstellen";
+
+/* Status */
+"status.ready" = "Bereit";
+"status.recording" = "Aufnahme läuft";
+"status.preparingModel" = "Modell wird vorbereitet";
+"status.downloadingModel" = "Modell wird heruntergeladen (%d %%)";
+
+/* Errors in plain German (F14) */
+"error.micDenied" = "Kein Mikrofonzugriff";
+"error.accessibility" = "Einfügen nicht möglich – Bedienungshilfen prüfen";
+"error.audio" = "Mikrofon nicht verfügbar";
+"error.model" = "Modell konnte nicht geladen werden";
+"error.download" = "Modell konnte nicht heruntergeladen werden";
+"error.transcription" = "Ein Satz konnte nicht erkannt werden";
+
+/* Preview overlay */
+"preview.inserted" = "eingefügt";
+"preview.listening" = "Ich höre zu …";
+
+/* Setup window (F13) */
+"setup.title" = "Einrichtung";
+"setup.intro" = "Damit das Diktieren funktioniert, braucht die App zwei Freigaben. Sie werden in den Systemeinstellungen erteilt.";
+"setup.mic.title" = "Mikrofon";
+"setup.mic.detail" = "Die App hört nur zu, solange Sie ein Diktat gestartet haben. Nichts wird gespeichert.";
+"setup.mic.allow" = "Mikrofon erlauben";
+"setup.accessibility.title" = "Bedienungshilfen";
+"setup.accessibility.detail" = "Damit der erkannte Text an der Schreibmarke eingefügt werden kann, braucht die App die Freigabe unter Bedienungshilfen.";
+"setup.openSettings" = "Systemeinstellungen öffnen";
+"setup.granted" = "Erteilt";
+"setup.missing" = "Noch nicht erteilt";
+"setup.done" = "Fertig";
+
+/* Settings window */
+"settings.title" = "Einstellungen";
+"settings.section.model" = "Modell";
+"settings.model.loaded" = "Geladen ✓";
+"settings.model.notLoaded" = "Nicht geladen – herunterladen";
+"settings.model.download" = "Herunterladen";
+"settings.model.delete" = "Modell löschen";
+"settings.model.downloading" = "Wird heruntergeladen (%d %%)";
+"settings.model.lockedWhileRecording" = "Während der Aufnahme kann das Modell nicht gewechselt werden.";
+"settings.rate.half" = "0,5 s";
+"settings.rate.one" = "1 s";
+"settings.rate.two" = "2 s";
+
+/* Update window */
+"update.title" = "Update";
+"update.building" = "Update wird erstellt – das kann einige Minuten dauern.";
+"update.waiting" = "Das Update ist fertig und wird installiert, sobald die Aufnahme beendet ist.";
+"update.installed" = "Update installiert. Die App startet neu.";
+"update.failed.title" = "Update fehlgeschlagen – die bisherige Version bleibt aktiv";
+"update.copyLog" = "Protokoll kopieren";
+"update.saveLog" = "Protokoll speichern…";
+"update.retry" = "Erneut versuchen";
+"update.close" = "Schließen";
+"update.logSaved" = "Protokoll auf dem Schreibtisch gespeichert.";
+"update.rollback.failed" = "Die vorherige Version konnte nicht wiederhergestellt werden.";
