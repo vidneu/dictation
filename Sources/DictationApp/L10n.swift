@@ -1,5 +1,9 @@
 #if os(macOS)
+import DictationCore
 import Foundation
+
+/// SwiftUI has its own `Settings` scene type, so the app says `AppSettings`.
+typealias AppSettings = DictationCore.Settings
 
 /// All user-facing text comes from de.lproj/Localizable.strings.
 enum L10n {

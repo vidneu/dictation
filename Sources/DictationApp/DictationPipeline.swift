@@ -13,14 +13,14 @@ final class DictationPipeline {
 
     private let models: LoadedModels
     private let transcriber: FluidTranscriber
-    private let settings: Settings
+    private let settings: AppSettings
     private let rules: TextRules
     private let log = Logger(subsystem: "de.dictation.app", category: "pipeline")
 
     private(set) var committedCount = 0
     private(set) var pastedCount = 0
 
-    init(models: LoadedModels, settings: Settings, rules: TextRules) {
+    init(models: LoadedModels, settings: AppSettings, rules: TextRules) {
         self.models = models
         self.transcriber = FluidTranscriber(asr: models.asr)
         self.settings = settings

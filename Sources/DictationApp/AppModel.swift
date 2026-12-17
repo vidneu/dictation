@@ -17,7 +17,7 @@ final class AppModel: ObservableObject {
     }
 
     @Published private(set) var runState: RunState = .idle
-    @Published private(set) var settings: Settings
+    @Published private(set) var settings: AppSettings
     @Published private(set) var modelProgress: [ModelID: Double] = [:]
     @Published private(set) var updateState: UpdateState = .idle
     @Published private(set) var storeRevision = 0      // bumps when files appear or disappear
@@ -40,7 +40,7 @@ final class AppModel: ObservableObject {
     init() {
         NSApplication.shared.setActivationPolicy(.accessory)   // menu bar only, no Dock icon
         let base = AppPaths.modelsDirectory
-        let loadedSettings = Settings.load(from: settingsStorage)
+        let loadedSettings = AppSettings.load(from: settingsStorage)
         settings = loadedSettings
         let loadedCatalog = (try? ModelCatalog.loadDefault(baseDirectory: base))
             ?? ModelCatalog(baseDirectory: base, models: [])
@@ -227,9 +227,9 @@ final class AppModel: ObservableObject {
         storeRevision += 1
     }
 
-    // MARK: Settings
+    // MARK: AppSettings
 
-    func update(_ change: (inout Settings) -> Void) {
+    func update(_ change: (inout AppSettings) -> Void) {
         var next = settings
         change(&next)
         guard next != settings else { return }
