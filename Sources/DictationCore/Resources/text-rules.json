@@ -1,0 +1,6 @@
+{
+  "remove_fillers": ["äh", "ähm", "hm", "öhm"],
+  "commands": { "neuer absatz": "\n\n" },
+  "capitalize_after_paragraph": true,
+  "join_space": " "
+}

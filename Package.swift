@@ -12,7 +12,7 @@ let package = Package(
     // condition: .when(platforms: [.macOS])).
     targets: [
         // Foundation only. Builds and tests on every platform.
-        .target(name: "DictationCore"),
+        .target(name: "DictationCore", resources: [.process("Resources")]),
         // macOS shell. Every file is wrapped in #if os(macOS).
         .target(name: "DictationApp", dependencies: ["DictationCore"]),
         .testTarget(name: "DictationCoreTests", dependencies: ["DictationCore"]),

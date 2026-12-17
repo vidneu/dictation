@@ -1,0 +1,371 @@
+[
+  {
+    "name": "plain sentence",
+    "inputs": [
+      "Das ist ein Test."
+    ],
+    "expected": [
+      "Das ist ein Test."
+    ]
+  },
+  {
+    "name": "filler äh mid with commas",
+    "inputs": [
+      "Ich denke, äh, das passt."
+    ],
+    "expected": [
+      "Ich denke, das passt."
+    ]
+  },
+  {
+    "name": "filler ähm mid",
+    "inputs": [
+      "Der Patient ähm wirkt ruhig."
+    ],
+    "expected": [
+      "Der Patient wirkt ruhig."
+    ]
+  },
+  {
+    "name": "leading capitalised Ähm",
+    "inputs": [
+      "Ähm das ist gut."
+    ],
+    "expected": [
+      "Das ist gut."
+    ]
+  },
+  {
+    "name": "leading Äh with comma",
+    "inputs": [
+      "Äh, wir beginnen."
+    ],
+    "expected": [
+      "Wir beginnen."
+    ]
+  },
+  {
+    "name": "filler hm",
+    "inputs": [
+      "Hm das stimmt."
+    ],
+    "expected": [
+      "Das stimmt."
+    ]
+  },
+  {
+    "name": "filler öhm mid",
+    "inputs": [
+      "Es war öhm schwierig."
+    ],
+    "expected": [
+      "Es war schwierig."
+    ]
+  },
+  {
+    "name": "trailing filler takes period onto comma",
+    "inputs": [
+      "Das ist gut, äh."
+    ],
+    "expected": [
+      "Das ist gut."
+    ]
+  },
+  {
+    "name": "trailing filler adds period",
+    "inputs": [
+      "Das ist gut äh."
+    ],
+    "expected": [
+      "Das ist gut."
+    ]
+  },
+  {
+    "name": "trailing filler without punctuation",
+    "inputs": [
+      "Das ist gut äh"
+    ],
+    "expected": [
+      "Das ist gut"
+    ]
+  },
+  {
+    "name": "only a filler",
+    "inputs": [
+      "Äh."
+    ],
+    "expected": [
+      ""
+    ]
+  },
+  {
+    "name": "several fillers",
+    "inputs": [
+      "Also äh ähm das war hm gut."
+    ],
+    "expected": [
+      "Also das war gut."
+    ]
+  },
+  {
+    "name": "capitalised filler after sentence",
+    "inputs": [
+      "Ich bin da. Äh, ich beginne."
+    ],
+    "expected": [
+      "Ich bin da. Ich beginne."
+    ]
+  },
+  {
+    "name": "hmm and Ähnliche are not fillers",
+    "inputs": [
+      "Hmm, das Ähnliche bleibt."
+    ],
+    "expected": [
+      "Hmm, das Ähnliche bleibt."
+    ]
+  },
+  {
+    "name": "Ohm is not a filler",
+    "inputs": [
+      "Der Widerstand in Ohm."
+    ],
+    "expected": [
+      "Der Widerstand in Ohm."
+    ]
+  },
+  {
+    "name": "neuer Absatz mid utterance",
+    "inputs": [
+      "Das ist der erste Teil. Neuer Absatz Hier geht es weiter."
+    ],
+    "expected": [
+      "Das ist der erste Teil.\n\nHier geht es weiter."
+    ]
+  },
+  {
+    "name": "lowercase command",
+    "inputs": [
+      "Ende. neuer absatz und weiter."
+    ],
+    "expected": [
+      "Ende.\n\nUnd weiter."
+    ]
+  },
+  {
+    "name": "command with trailing period",
+    "inputs": [
+      "Ende. Neuer Absatz. Weiter geht es."
+    ],
+    "expected": [
+      "Ende.\n\nWeiter geht es."
+    ]
+  },
+  {
+    "name": "command at end then next utterance",
+    "inputs": [
+      "Das ist Teil eins. Neuer Absatz",
+      "und hier ist Teil zwei."
+    ],
+    "expected": [
+      "Das ist Teil eins.\n\n",
+      "Und hier ist Teil zwei."
+    ]
+  },
+  {
+    "name": "command at start of utterance",
+    "inputs": [
+      "Teil eins.",
+      "Neuer Absatz Teil zwei."
+    ],
+    "expected": [
+      "Teil eins.",
+      "\n\nTeil zwei."
+    ]
+  },
+  {
+    "name": "space between utterances",
+    "inputs": [
+      "Erster Satz.",
+      "Zweiter Satz."
+    ],
+    "expected": [
+      "Erster Satz.",
+      " Zweiter Satz."
+    ]
+  },
+  {
+    "name": "three utterances",
+    "inputs": [
+      "Eins.",
+      "Zwei.",
+      "Drei."
+    ],
+    "expected": [
+      "Eins.",
+      " Zwei.",
+      " Drei."
+    ]
+  },
+  {
+    "name": "extra whitespace and newlines",
+    "inputs": [
+      "  Das   ist \n gut.  "
+    ],
+    "expected": [
+      "Das ist gut."
+    ]
+  },
+  {
+    "name": "empty string",
+    "inputs": [
+      ""
+    ],
+    "expected": [
+      ""
+    ]
+  },
+  {
+    "name": "whitespace only",
+    "inputs": [
+      "   \n "
+    ],
+    "expected": [
+      ""
+    ]
+  },
+  {
+    "name": "empty utterance keeps spacing",
+    "inputs": [
+      "Satz eins.",
+      "Äh.",
+      "Satz zwei."
+    ],
+    "expected": [
+      "Satz eins.",
+      "",
+      " Satz zwei."
+    ]
+  },
+  {
+    "name": "empty utterance keeps paragraph state",
+    "inputs": [
+      "Ende. Neuer Absatz",
+      "Äh.",
+      "weiter"
+    ],
+    "expected": [
+      "Ende.\n\n",
+      "",
+      "Weiter"
+    ]
+  },
+  {
+    "name": "umlaut capitalised after paragraph",
+    "inputs": [
+      "Ende. Neuer Absatz überlegen wir."
+    ],
+    "expected": [
+      "Ende.\n\nÜberlegen wir."
+    ]
+  },
+  {
+    "name": "umlaut filler Öhm",
+    "inputs": [
+      "Öhm, wir sehen."
+    ],
+    "expected": [
+      "Wir sehen."
+    ]
+  },
+  {
+    "name": "uppercase filler ÄH",
+    "inputs": [
+      "ÄH das passt."
+    ],
+    "expected": [
+      "Das passt."
+    ]
+  },
+  {
+    "name": "two commands in a row",
+    "inputs": [
+      "A. Neuer Absatz neuer Absatz B."
+    ],
+    "expected": [
+      "A.\n\n\n\nB."
+    ]
+  },
+  {
+    "name": "neuen Absatz is not the command",
+    "inputs": [
+      "Es gibt einen neuen Absatz im Text."
+    ],
+    "expected": [
+      "Es gibt einen neuen Absatz im Text."
+    ]
+  },
+  {
+    "name": "neuer at end is not the command",
+    "inputs": [
+      "Das ist neuer."
+    ],
+    "expected": [
+      "Das ist neuer."
+    ]
+  },
+  {
+    "name": "trailing filler turns comma into period",
+    "inputs": [
+      "Das, äh."
+    ],
+    "expected": [
+      "Das."
+    ]
+  },
+  {
+    "name": "trailing filler turns comma into question mark",
+    "inputs": [
+      "Geht das, ähm?"
+    ],
+    "expected": [
+      "Geht das?"
+    ]
+  },
+  {
+    "name": "filler right after command",
+    "inputs": [
+      "Ende. Neuer Absatz ähm weiter."
+    ],
+    "expected": [
+      "Ende.\n\nWeiter."
+    ]
+  },
+  {
+    "name": "fillers and command combined",
+    "inputs": [
+      "Äh also, ähm, der Bericht. Neuer Absatz Zweitens, äh, die Diagnose."
+    ],
+    "expected": [
+      "Also, der Bericht.\n\nZweitens, die Diagnose."
+    ]
+  },
+  {
+    "name": "ß unchanged",
+    "inputs": [
+      "Das Maß ist voll."
+    ],
+    "expected": [
+      "Das Maß ist voll."
+    ]
+  },
+  {
+    "name": "newline inside command",
+    "inputs": [
+      "Ende. Neuer\nAbsatz Weiter"
+    ],
+    "expected": [
+      "Ende.\n\nWeiter"
+    ]
+  }
+]
