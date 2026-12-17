@@ -26,8 +26,9 @@ private final class FakeBuilder: AppBuilder, @unchecked Sendable {
     var duringBuild: (@Sendable () -> Void)?
     init(_ result: BuildResult) { self.result = result }
     var built: [String] { lock.lock(); defer { lock.unlock() }; return _built }
+    private func record(_ tag: String) { lock.lock(); _built.append(tag); lock.unlock() }
     func build(tag: String) async -> BuildResult {
-        lock.lock(); _built.append(tag); lock.unlock()
+        record(tag)
         duringBuild?()
         return result
     }
