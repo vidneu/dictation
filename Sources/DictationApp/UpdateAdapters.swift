@@ -66,8 +66,17 @@ struct ScriptAppBuilder: AppBuilder {
         return await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .background).async {
                 let process = Process()
-                process.executableURL = URL(fileURLWithPath: "/usr/bin/taskpolicy")
-                process.arguments = ["-b", "/bin/bash", script, tag]
+                // taskpolicy lives in /usr/sbin on macOS. Without it, the build still runs
+                // on this background-QoS queue, just without the extra throttling.
+                let fm = FileManager.default
+                if let policy = ["/usr/sbin/taskpolicy", "/usr/bin/taskpolicy"].first(where: fm.isExecutableFile(atPath:)) {
+                    process.executableURL = URL(fileURLWithPath: policy)
+                    process.arguments = ["-b", "/bin/bash", script, tag]
+                } else {
+                    process.executableURL = URL(fileURLWithPath: "/bin/bash")
+                    process.arguments = [script, tag]
+                    process.qualityOfService = .background
+                }
                 process.currentDirectoryURL = AppPaths.sourceDirectory
                 var env = ProcessInfo.processInfo.environment
                 env["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin:/Library/Developer/CommandLineTools/usr/bin"
