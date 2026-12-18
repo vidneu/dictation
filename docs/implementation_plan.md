@@ -161,12 +161,12 @@ One visit should get from a compiled app to his first real dictation; a second v
 
 **Visit 1: set up and first run**
 
-- [ ] Note RAM, macOS version and Swift version (`swift --version`); pin the CI runner to match
+- [ ] Confirm macOS version (assumed up to date) and Swift version (`swift --version`, newest expected); pin the CI runner only if it differs from `macos-latest`
 - [ ] Install Command Line Tools; clone the repo; add a read-only token if the repo is private
 - [ ] Create the self-signed code-signing certificate; export a `.p12` backup
 - [ ] Run `build-app.sh`; allow Keychain access with “Immer erlauben”; time the first build
 - [ ] First launch: grant microphone and Accessibility in the setup window
-- [ ] Download Parakeet v3; time the first model load (Neural Engine compile)
+- [ ] First launch downloads Parakeet Ultra (the default, about 630 MB): time the download and the first model load (Neural Engine compile); check the setup window shows the progress
 - [ ] Dictate into Word: check preview, paste on pause, clipboard restore, “neuer Absatz”
 - [ ] Watch Activity Monitor while dictating with Word and Safari open
 - [ ] Rebuild after a trivial change: confirm permissions survive
@@ -178,6 +178,6 @@ One visit should get from a compiled app to his first real dictation; a second v
 - [ ] Preview rate default (0.5 s vs. 1 s)
 - [ ] Built-in mic noise from typing; headset if needed
 - [ ] Does he speak over 14 s without a breath? Decides the v2 joining rule
-- [ ] Does he mix in English or Latin terms? Check language detection
-- [ ] Compare Parakeet v3 and Ultra on a few of his own sentences
+- [ ] Short German sentences: check none come out as another language
+- [ ] Compare Parakeet Ultra (default) with v3 on a few of his own sentences, in the app; on Ubuntu Ultra gave no English on isolated words where v3 did, so confirm the Core ML build behaves the same, and switch the default back only if it does not
 - [ ] Set up remote access for later support
