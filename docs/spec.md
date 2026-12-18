@@ -54,7 +54,7 @@ Version 1 is a single toolbar click to dictate into Word, with a visible preview
 | F12 | No persistence | Audio and text live in memory only; no logs containing transcript text |
 | F13 | First-run setup | A German guide window asks for microphone and Accessibility permission, with buttons that open the right System Settings pages |
 | F14 | Errors in plain German | e.g. “Kein Mikrofonzugriff”, “Modell wird geladen”, “Einfügen nicht möglich – Bedienungshilfen prüfen” |
-| F15 | Preview update rate setting | Setting “Vorschau-Aktualisierung” with 0,5 s (default), 1 s and 2 s. German help text: “Wie oft der Vorschautext neu berechnet wird. Kürzer: Die Vorschau folgt Ihnen flüssiger, braucht aber mehr Rechenleistung. Länger: schont den Mac, die Vorschau springt etwas mehr. Der eingefügte Text ist in allen Stufen gleich genau.” |
+| F15 | Preview update rate setting | Setting “Vorschau-Aktualisierung” with 0,25 s, 0,5 s (default), 1 s and 2 s. German help text: “Wie oft der Vorschautext neu berechnet wird. Kürzer: Die Vorschau folgt Ihnen flüssiger, braucht aber mehr Rechenleistung. Länger: schont den Mac, die Vorschau springt etwas mehr. Der eingefügte Text ist in allen Stufen gleich genau.” |
 
 **Acceptance test:** dictate a 5-minute report into Word with natural pauses. Word must stay responsive, no sentence may be lost or duplicated, and the app’s CPU use outside transcription bursts must stay low.
 

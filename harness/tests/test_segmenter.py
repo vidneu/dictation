@@ -29,7 +29,7 @@ def test_random_timelines_lose_and_duplicate_no_speech():
         timeline = [[rng.choice(["speech", "silence"]), rng.randint(1, 200)]
                     for _ in range(rng.randint(1, 12))]
         case = {"timeline": timeline, "stop": True,
-                "config": {"preview_interval": rng.choice([0.5, 1.0, 2.0]),
+                "config": {"preview_interval": rng.choice([0.25, 0.5, 1.0, 2.0]),
                            "max_utterance": rng.choice([2.0, 5.0, 14.0]),
                            "min_speech": 0.0}}   # the filter drops speech on purpose; see the fixtures
         events = run_case(case)

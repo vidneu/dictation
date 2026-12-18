@@ -1,6 +1,8 @@
 import Foundation
 
 public enum PreviewRate: Double, Codable, CaseIterable, Sendable {
+    /// One preview per 4096-sample audio chunk (0.256 s): the shortest that changes anything.
+    case quarterSecond = 0.25
     case halfSecond = 0.5
     case oneSecond = 1.0
     case twoSeconds = 2.0

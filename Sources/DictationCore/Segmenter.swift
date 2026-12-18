@@ -1,7 +1,7 @@
 import Foundation
 
 public struct SegmenterConfig: Sendable, Equatable {
-    public var previewInterval: Double   // F15 setting: 0.5, 1, 2 s
+    public var previewInterval: Double   // F15 setting: 0.25, 0.5, 1, 2 s
     public var commitSilence: Double     // pause that ends a sentence
     public var breathPause: Double       // pause allowed for a forced split
     public var maxUtterance: Double      // stay under Parakeet's ~15 s window

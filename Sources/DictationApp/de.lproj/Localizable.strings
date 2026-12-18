@@ -70,6 +70,7 @@
 "settings.model.delete" = "Modell löschen";
 "settings.model.downloading" = "Wird heruntergeladen (%d %%)";
 "settings.model.lockedWhileRecording" = "Während der Aufnahme kann das Modell nicht gewechselt werden.";
+"settings.rate.quarter" = "0,25 s";
 "settings.rate.half" = "0,5 s";
 "settings.rate.one" = "1 s";
 "settings.rate.two" = "2 s";

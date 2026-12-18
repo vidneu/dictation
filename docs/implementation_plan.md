@@ -82,7 +82,7 @@ The core never touches hardware: the Mac shell feeds it audio frames and speech 
 
 ```swift
 public struct SegmenterConfig {
-    var previewInterval: Double = 0.5   // F15 setting: 0.5, 1, 2 s
+    var previewInterval: Double = 0.5   // F15 setting: 0.25, 0.5, 1, 2 s
     var commitSilence: Double = 1.0     // pause that ends a sentence
     var breathPause: Double = 0.3       // pause allowed for a forced split
     var maxUtterance: Double = 14.0     // stay under Parakeet's ~15 s window

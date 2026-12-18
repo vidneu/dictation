@@ -53,6 +53,12 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.minSpeech, 0.5)
     }
 
+    func testQuarterSecondPreviewRateRoundTrips() {
+        let s = Settings.load(from: MemoryStorage(#"{"previewRate":0.25}"#))
+        XCTAssertEqual(s.previewRate, .quarterSecond)
+        XCTAssertEqual(s.segmenterConfig.previewInterval, 0.25)
+    }
+
     func testInvalidFieldFallsBackWithoutResettingTheRest() {
         let text = #"{"model":"gone-model","previewRate":3.0,"launchAtLogin":false,"commitSilence":1.1}"#
         let s = Settings.load(from: MemoryStorage(text))

@@ -35,13 +35,14 @@ struct SettingsView: View {
                         get: { model.settings.previewRate },
                         set: { value in model.update { $0.previewRate = value } }
                     )) {
+                        Text(L10n.text("settings.rate.quarter")).tag(PreviewRate.quarterSecond)
                         Text(L10n.text("settings.rate.half")).tag(PreviewRate.halfSecond)
                         Text(L10n.text("settings.rate.one")).tag(PreviewRate.oneSecond)
                         Text(L10n.text("settings.rate.two")).tag(PreviewRate.twoSeconds)
                     }
                     .labelsHidden()
                     .pickerStyle(.segmented)
-                    .frame(width: 180)
+                    .frame(width: 240)
                 }
 
                 SettingBlock(key: .launchAtLogin) {
