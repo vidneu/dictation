@@ -131,6 +131,12 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 24) {
             Text(L10n.text("settings.maintenance.title")).font(.title3.weight(.semibold))
 
+            HStack {
+                Text(L10n.text("settings.version.label")).font(.headline)
+                Spacer()
+                Text(model.appVersion).monospacedDigit().textSelection(.enabled)
+            }
+
             ActionBlock(label: L10n.text("settings.setup.label"), help: L10n.text("settings.setup.help")) {
                 Button(L10n.text("settings.setup.button")) { model.showSetup() }
             }

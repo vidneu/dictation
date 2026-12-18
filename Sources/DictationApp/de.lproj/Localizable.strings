@@ -63,6 +63,7 @@
 "settings.title" = "Einstellungen";
 "settings.section.model" = "Modell";
 "settings.maintenance.title" = "Wartung";
+"settings.version.label" = "Installierte Version";
 "settings.setup.label" = "Einrichtung";
 "settings.setup.help" = "Öffnet noch einmal die Einrichtung: Zugriff auf Mikrofon und Bedienungshilfen sowie den Download des Sprachmodells.";
 "settings.setup.button" = "Einrichtung öffnen …";

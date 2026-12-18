@@ -261,10 +261,12 @@ final class AppModel: ObservableObject {
 
     // MARK: Updates
 
+    /// The installed version, from the newest git tag at build time (see build-app.sh).
+    let appVersion = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
+
     private func configureUpdater() {
-        let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
         updater = Updater(
-            currentVersion: version,
+            currentVersion: appVersion,
             source: GitHubUpdateSource(),
             builder: ScriptAppBuilder(),
             installer: ApplicationsInstaller(),
