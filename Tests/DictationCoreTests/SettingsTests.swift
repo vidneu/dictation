@@ -12,7 +12,7 @@ final class MemoryStorage: SettingsStorage, @unchecked Sendable {
 final class SettingsTests: XCTestCase {
     func testDefaults() {
         let s = Settings()
-        XCTAssertEqual(s.model, .parakeetV3)
+        XCTAssertEqual(s.model, .parakeetUltra)
         XCTAssertEqual(s.previewRate, .halfSecond)
         XCTAssertTrue(s.launchAtLogin)
         XCTAssertEqual(s.commitSilence, 1.0)
@@ -23,6 +23,7 @@ final class SettingsTests: XCTestCase {
     func testSaveAndLoadRoundTrip() throws {
         let storage = MemoryStorage()
         var s = Settings()
+        s.model = .parakeetV3   // not the default, so the round trip proves it is kept
         s.previewRate = .twoSeconds
         s.launchAtLogin = false
         s.commitSilence = 1.2
@@ -42,9 +43,9 @@ final class SettingsTests: XCTestCase {
 
     func testSettingsFromAnOlderBuildKeepKnownValues() {
         // A file written before commitSilence/restoreDelay existed, plus a key a later build adds.
-        let old = #"{"model":"parakeet-ultra","previewRate":1.0,"launchAtLogin":false,"someFutureKey":42}"#
+        let old = #"{"model":"parakeet-v3","previewRate":1.0,"launchAtLogin":false,"someFutureKey":42}"#
         let s = Settings.load(from: MemoryStorage(old))
-        XCTAssertEqual(s.model, .parakeetUltra)
+        XCTAssertEqual(s.model, .parakeetV3)
         XCTAssertEqual(s.previewRate, .oneSecond)
         XCTAssertFalse(s.launchAtLogin)
         XCTAssertEqual(s.commitSilence, 1.0)
@@ -55,7 +56,7 @@ final class SettingsTests: XCTestCase {
     func testInvalidFieldFallsBackWithoutResettingTheRest() {
         let text = #"{"model":"gone-model","previewRate":3.0,"launchAtLogin":false,"commitSilence":1.1}"#
         let s = Settings.load(from: MemoryStorage(text))
-        XCTAssertEqual(s.model, .parakeetV3)
+        XCTAssertEqual(s.model, .parakeetUltra)
         XCTAssertEqual(s.previewRate, .halfSecond)
         XCTAssertFalse(s.launchAtLogin)
         XCTAssertEqual(s.commitSilence, 1.1)
@@ -73,13 +74,13 @@ final class SettingsTests: XCTestCase {
 
     func testModelSwitchBlockedWhileRecording() throws {
         var s = Settings()
-        XCTAssertThrowsError(try s.selectModel(.parakeetUltra, isRecording: true)) {
+        XCTAssertThrowsError(try s.selectModel(.parakeetV3, isRecording: true)) {
             XCTAssertEqual($0 as? SettingsError, .modelSwitchWhileRecording)
         }
-        XCTAssertEqual(s.model, .parakeetV3)
-        try s.selectModel(.parakeetV3, isRecording: true)   // same model: no change, no error
-        try s.selectModel(.parakeetUltra, isRecording: false)
         XCTAssertEqual(s.model, .parakeetUltra)
+        try s.selectModel(.parakeetUltra, isRecording: true)   // same model: no change, no error
+        try s.selectModel(.parakeetV3, isRecording: false)
+        XCTAssertEqual(s.model, .parakeetV3)
     }
 
     func testSegmenterConfigFollowsSettings() {

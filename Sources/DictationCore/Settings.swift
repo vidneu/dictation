@@ -45,7 +45,7 @@ public struct Settings: Codable, Equatable, Sendable {
     public var minSpeech: Double
 
     public init(
-        model: ModelID = .parakeetV3,
+        model: ModelID = .parakeetUltra,
         previewRate: PreviewRate = .halfSecond,
         launchAtLogin: Bool = true,
         commitSilence: Double = Settings.defaultCommitSilence,
@@ -66,7 +66,7 @@ public struct Settings: Codable, Equatable, Sendable {
             try? c.decodeIfPresent(T.self, forKey: key)
         }
         self.init(
-            model: value(.model) ?? .parakeetV3,
+            model: value(.model) ?? .parakeetUltra,
             previewRate: value(.previewRate) ?? .halfSecond,
             launchAtLogin: value(.launchAtLogin) ?? true,
             commitSilence: value(.commitSilence) ?? Settings.defaultCommitSilence,
