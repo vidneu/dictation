@@ -4,17 +4,17 @@ Dec 17, 2026 · @David
 
 ## Overview
 
-A native macOS menu-bar app that turns German speech into text locally with NVIDIA Parakeet TDT 0.6B v3 and pastes each finished sentence into the active app (mainly Word). One user: the author’s father, writing long medical and psychological reports.
+A native macOS menu-bar app that turns German speech into text locally with NVIDIA Parakeet TDT 0.6B (Parakeet Ultra by default, v3 as an alternative) and pastes each finished sentence into the active app (mainly Word). One user: the author’s father, writing long medical and psychological reports.
 
-- **Target machine:** MacBook Pro M1 (RAM and macOS version TBD). Word and Safari must stay responsive while dictating.
+- **Target machine:** MacBook Pro M1 with 32 GB RAM, on the latest macOS it supports (assumed, check on the first visit). Word and Safari must stay responsive while dictating.
 - **Privacy:** fully offline after the model download. No audio or text is written to disk.
 - **Quality bar:** a personal tool, not a product. Simple and reliable beats polished.
 - **Developer setup:** Ubuntu with CUDA as the daily machine; the father’s Mac is the only Mac, reachable in person for the next weeks.
-- **Model choice:** Parakeet v3 running on the Apple Neural Engine via FluidAudio, which keeps CPU and GPU free. No re-transcription of edited text.
+- **Model choice:** Parakeet Ultra (a post-trained Parakeet v3) running on the Apple Neural Engine via FluidAudio, which keeps CPU and GPU free. No re-transcription of edited text.
 
 ## Architecture and tech stack
 
-The Mac app is Swift + SwiftUI, a menu-bar-only app (no Dock icon), built with Swift Package Manager or Xcode. Speech recognition runs through [FluidAudio](https://github.com/FluidInference/FluidAudio) with the [Core ML build of Parakeet v3](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) on the Neural Engine.
+The Mac app is Swift + SwiftUI, a menu-bar-only app (no Dock icon), built with Swift Package Manager or Xcode. Speech recognition runs through [FluidAudio](https://github.com/FluidInference/FluidAudio) with the Core ML builds of Parakeet Ultra (default) and [Parakeet v3](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) on the Neural Engine.
 
 *Diagram: Each sentence is previewed live and pasted when he pauses (dictation pipeline · 5 stages + live preview)*
 
@@ -25,14 +25,14 @@ The preview re-runs the open sentence every 0.5 s; only the final pass after a p
 | Menu-bar controller | Icon, start/stop on click, running state, settings menu | `MenuBarExtra` / `NSStatusItem` |
 | Audio capture | Built-in mic, 16 kHz mono float PCM | `AVAudioEngine` |
 | Voice activity detection | Splits speech into utterances at pauses, drops silence | Silero VAD (bundled with FluidAudio) |
-| Transcriber | Re-transcribes the current utterance about every 0.5 s for the preview; final pass when the pause is detected | FluidAudio `AsrManager`, Parakeet v3 |
+| Transcriber | Re-transcribes the current utterance about every 0.5 s for the preview; final pass when the pause is detected | FluidAudio `AsrManager`, Parakeet Ultra (default) or v3 |
 | Post-processor | Removes fillers (äh, ähm), maps “neuer Absatz” to a paragraph break, fixes spacing | Plain Swift string rules |
 | Preview overlay | Floating, non-activating window with the live sentence | `NSPanel` (non-activating, does not steal focus) |
 | Text inserter | Pastes the finished sentence at the cursor, then restores the clipboard | `NSPasteboard` + `CGEvent` Cmd+V (needs Accessibility) |
 | Model manager | Downloads, lists and selects models | `URLSession`, Application Support folder |
 | Updater | Checks for a newer passing tag, builds locally, swaps the app, relaunches; shows a copyable log on failure | git, swift build, codesign |
 
-**Streaming note:** FluidAudio’s true streaming mode (Parakeet EOU) is English-only. Parakeet v3 works on chunks of up to about 15 s, so “live” means repeated re-transcription of the open utterance. Utterances longer than about 15 s are cut at the VAD’s next short pause, or with overlapping windows.
+**Streaming note:** FluidAudio’s true streaming mode (Parakeet EOU) is English-only. Parakeet Ultra and v3 work on chunks of up to about 15 s, so “live” means repeated re-transcription of the open utterance. Utterances longer than about 15 s are cut at the VAD’s next short pause, or with overlapping windows.
 
 ## Functional requirements
 
@@ -50,7 +50,7 @@ Version 1 is a single toolbar click to dictate into Word, with a visible preview
 | F8 | Punctuation | Automatic from Parakeet; spoken “neuer Absatz” inserts a paragraph break |
 | F9 | Filler removal | äh, ähm, hm removed before pasting |
 | F10 | Spacing | Adds a space between pasted sentences; capitalises after a paragraph break |
-| F11 | Model picker | Parakeet v3 (default) and Parakeet Ultra; switching is possible when not recording |
+| F11 | Model picker | Parakeet Ultra (default) and Parakeet v3; switching is possible when not recording |
 | F12 | No persistence | Audio and text live in memory only; no logs containing transcript text |
 | F13 | First-run setup | A German guide window asks for microphone and Accessibility permission, with buttons that open the right System Settings pages |
 | F14 | Errors in plain German | e.g. “Kein Mikrofonzugriff”, “Modell wird geladen”, “Einfügen nicht möglich – Bedienungshilfen prüfen” |
@@ -64,8 +64,8 @@ Models live in `~/Library/Application Support/<AppName>/Models/`, outside the ap
 
 | Model | Source | Role |
 | --- | --- | --- |
-| Parakeet TDT 0.6B v3 (Core ML) | [FluidInference/parakeet-tdt-0.6b-v3-coreml](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) | Default |
-| Parakeet Ultra (Core ML) | Conversion as shipped by FluidAudio, [moondream/parakeet-ultra](https://huggingface.co/DictionLabs/parakeet-ultra) upstream | Comparison; reported slightly worse than v3 on German FLEURS, so test before switching |
+| Parakeet TDT 0.6B v3 (Core ML) | [FluidInference/parakeet-tdt-0.6b-v3-coreml](https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml) | Alternative |
+| Parakeet Ultra (Core ML) | Conversion as shipped by FluidAudio, [moondream/parakeet-ultra](https://huggingface.co/moondream/parakeet-ultra) upstream | Default; upstream reports better results than v3 on German FLEURS, and on Ubuntu it produced no English on isolated short words where v3 did. Confirm the Core ML build on the Mac and switch the default back to v3 only if it behaves worse |
 | Silero VAD | Bundled with FluidAudio | Always needed |
 
 - **Auto-download:** on first launch the default model downloads with a progress bar; other models download when picked.
@@ -113,7 +113,7 @@ Updates are built locally on the father’s Mac, and a GitHub Actions job checks
 
 ## Linux dev harness
 
-A small Python tool on Ubuntu with CUDA for trying models and tuning the text rules, without a Mac. It runs the same Parakeet v3 weights through NVIDIA NeMo, so the results carry over closely to the Core ML version.
+A small Python tool on Ubuntu with CUDA for trying models and tuning the text rules, without a Mac. It runs Parakeet v3 through NVIDIA NeMo and Parakeet Ultra (the default) through Hugging Face transformers, so the results carry over closely to the Core ML versions.
 
 - **`transcribe.py`:** a WAV file or the microphone in, text out, with the same VAD and pause rules as the app (Silero VAD, same thresholds).
 - **`postprocess.py`:** filler removal and “neuer Absatz” handling as plain rules. Keep the rules in a shared JSON file that the Swift app reads too, so both stay identical.
@@ -135,7 +135,7 @@ The biggest risks are macOS permissions and testing without your own Mac, not th
 | Paste lands in the wrong place | Text goes into the wrong window or field | Paste into whatever has focus at commit time; preview overlay never takes focus; brief “eingefügt” flash |
 | Clipboard managers or Word timing | Old clipboard restored too early | Configurable delay before restoring |
 | First model load on M1 is slow | First dictation appears broken | Preload at launch; show “Modell wird vorbereitet” |
-| Auto-language detection | A short sentence comes out as another language | Watch in testing (mixed-language use is TBD) |
+| Auto-language detection | A short sentence comes out as another language | He dictates pure German, so no guard for mixed languages; watch short sentences in testing |
 | Swift is new to you | Slower start | Start from FluidAudio’s sample app; keep the app small; native APIs over clever abstractions |
 
 **Linux-native gotchas on the Mac**
@@ -148,10 +148,10 @@ The biggest risks are macOS permissions and testing without your own Mac, not th
 
 ## Open questions (TBD)
 
-- [ ] RAM and macOS version of the father’s M1 (FluidAudio needs macOS 14 or later)
-- [ ] Does he mix English or Latin terms into German dictation? Decides whether language detection needs guarding
+- [x] RAM and macOS version of the father’s M1: 32 GB; macOS assumed up to date (FluidAudio needs macOS 14 or later), confirm on the first visit
+- [x] Does he mix English or Latin terms into German dictation? No, pure German. Language detection needs no guarding
 - [ ] GitHub repo public or private (private needs a read-only token on his Mac)
-- [ ] Exact Swift version on his Mac, to pin the CI runner to
+- [x] Exact Swift version on his Mac, to pin the CI runner to: newest, installed fresh by David; CI stays on `macos-latest`, check `swift --version` on the first visit
 - [ ] Remote access for later support (e.g. Tailscale + SSH)
 - [ ] Pause length before commit: start at 1.0 s and tune with him
 - [ ] App name and icon
