@@ -166,9 +166,12 @@ def main(argv: list | None = None) -> None:
     p.add_argument("--vad-threshold", type=float, default=0.5)
     p.add_argument("--preview-interval", type=float, default=0.5, choices=[0.5, 1.0, 2.0])
     p.add_argument("--commit-silence", type=float, default=1.0)
+    p.add_argument("--min-speech", type=float, default=0.5,
+                   help="seconds of speech an utterance needs; shorter ones (clicks, breaths) are dropped")
     args = p.parse_args(argv)
 
-    config = SegmenterConfig(preview_interval=args.preview_interval, commit_silence=args.commit_silence)
+    config = SegmenterConfig(preview_interval=args.preview_interval, commit_silence=args.commit_silence,
+                             min_speech=args.min_speech)
     live = sys.stdout.isatty()
 
     def on_preview(text: str) -> None:

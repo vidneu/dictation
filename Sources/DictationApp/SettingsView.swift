@@ -64,6 +64,18 @@ struct SettingsView: View {
                     }
                 }
 
+                SettingBlock(key: .minSpeech) {
+                    Stepper(
+                        value: Binding(
+                            get: { model.settings.minSpeech },
+                            set: { value in model.update { $0.minSpeech = (value * 10).rounded() / 10 } }
+                        ),
+                        in: 0.2...1.5, step: 0.1
+                    ) {
+                        Text(String(format: "%.1f s", model.settings.minSpeech)).monospacedDigit()
+                    }
+                }
+
                 SettingBlock(key: .restoreDelay) {
                     Stepper(
                         value: Binding(

@@ -15,6 +15,9 @@
 "settings.restoreDelay.label" = "Zwischenablage wiederherstellen nach";
 "settings.restoreDelay.help" = "Wie lange nach dem Einfügen gewartet wird, bevor Ihre ursprüngliche Zwischenablage zurückkommt. Zu kurz: Word fügt unter Umständen den alten Inhalt ein. Zu lang: Die Zwischenablage ist länger belegt.";
 
+"settings.minSpeech.label" = "Mindestlänge für Sprache";
+"settings.minSpeech.help" = "Wie viel Sprache ein Satz mindestens enthalten muss, damit er eingefügt wird. Kürzer: auch sehr kurze Wörter wie „Ja“ werden erkannt, aber Tastaturgeräusche oder Atmen können als Wort durchrutschen. Länger: Störgeräusche werden zuverlässig ignoriert, sehr kurze Wörter gehen aber verloren.";
+
 /* Menu bar */
 "menu.start" = "Diktat starten";
 "menu.stop" = "Diktat beenden";

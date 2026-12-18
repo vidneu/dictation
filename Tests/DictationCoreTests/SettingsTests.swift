@@ -17,6 +17,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(s.launchAtLogin)
         XCTAssertEqual(s.commitSilence, 1.0)
         XCTAssertEqual(s.restoreDelay, 0.3)
+        XCTAssertEqual(s.minSpeech, 0.5)
     }
 
     func testSaveAndLoadRoundTrip() throws {
@@ -26,6 +27,7 @@ final class SettingsTests: XCTestCase {
         s.launchAtLogin = false
         s.commitSilence = 1.2
         s.restoreDelay = 0.5
+        s.minSpeech = 0.8
         try s.save(to: storage)
         XCTAssertEqual(Settings.load(from: storage), s)
     }
@@ -47,6 +49,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertFalse(s.launchAtLogin)
         XCTAssertEqual(s.commitSilence, 1.0)
         XCTAssertEqual(s.restoreDelay, 0.3)
+        XCTAssertEqual(s.minSpeech, 0.5)
     }
 
     func testInvalidFieldFallsBackWithoutResettingTheRest() {
@@ -63,6 +66,9 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.commitSilence, Settings.commitSilenceRange.lowerBound)
         XCTAssertEqual(s.restoreDelay, Settings.restoreDelayRange.upperBound)
         XCTAssertEqual(Settings(commitSilence: .nan).commitSilence, 1.0)
+        XCTAssertEqual(Settings(minSpeech: -1).minSpeech, Settings.minSpeechRange.lowerBound)
+        XCTAssertEqual(Settings(minSpeech: 99).minSpeech, Settings.minSpeechRange.upperBound)
+        XCTAssertEqual(Settings(minSpeech: .infinity).minSpeech, 0.5)
     }
 
     func testModelSwitchBlockedWhileRecording() throws {
@@ -77,9 +83,10 @@ final class SettingsTests: XCTestCase {
     }
 
     func testSegmenterConfigFollowsSettings() {
-        let cfg = Settings(previewRate: .oneSecond, commitSilence: 1.2).segmenterConfig
+        let cfg = Settings(previewRate: .oneSecond, commitSilence: 1.2, minSpeech: 0.7).segmenterConfig
         XCTAssertEqual(cfg.previewInterval, 1.0)
         XCTAssertEqual(cfg.commitSilence, 1.2)
+        XCTAssertEqual(cfg.minSpeech, 0.7)
     }
 
     func testFileStorageKeepsSettingsAcrossInstances() throws {

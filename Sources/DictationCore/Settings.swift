@@ -14,6 +14,7 @@ public enum SettingKey: String, CaseIterable, Sendable {
     case launchAtLogin
     case commitSilence
     case restoreDelay
+    case minSpeech
 
     public var labelKey: String { "settings.\(rawValue).label" }
     public var helpKey: String { "settings.\(rawValue).help" }
@@ -29,29 +30,34 @@ public enum SettingsError: Error, Equatable {
 public struct Settings: Codable, Equatable, Sendable {
     public static let defaultCommitSilence = 1.0
     public static let defaultRestoreDelay = 0.3
+    public static let defaultMinSpeech = 0.5
     /// Sanity bounds, not product rules: the commit pause must stay above the
     /// 0.3 s breath pause; the restore delay must be a small non-negative time.
     public static let commitSilenceRange = 0.4...5.0
     public static let restoreDelayRange = 0.0...5.0
+    public static let minSpeechRange = 0.0...3.0
 
     public var model: ModelID
     public var previewRate: PreviewRate
     public var launchAtLogin: Bool
     public var commitSilence: Double
     public var restoreDelay: Double
+    public var minSpeech: Double
 
     public init(
         model: ModelID = .parakeetV3,
         previewRate: PreviewRate = .halfSecond,
         launchAtLogin: Bool = true,
         commitSilence: Double = Settings.defaultCommitSilence,
-        restoreDelay: Double = Settings.defaultRestoreDelay
+        restoreDelay: Double = Settings.defaultRestoreDelay,
+        minSpeech: Double = Settings.defaultMinSpeech
     ) {
         self.model = model
         self.previewRate = previewRate
         self.launchAtLogin = launchAtLogin
         self.commitSilence = Settings.clamp(commitSilence, Settings.commitSilenceRange, fallback: Settings.defaultCommitSilence)
         self.restoreDelay = Settings.clamp(restoreDelay, Settings.restoreDelayRange, fallback: Settings.defaultRestoreDelay)
+        self.minSpeech = Settings.clamp(minSpeech, Settings.minSpeechRange, fallback: Settings.defaultMinSpeech)
     }
 
     public init(from decoder: Decoder) throws {
@@ -64,7 +70,8 @@ public struct Settings: Codable, Equatable, Sendable {
             previewRate: value(.previewRate) ?? .halfSecond,
             launchAtLogin: value(.launchAtLogin) ?? true,
             commitSilence: value(.commitSilence) ?? Settings.defaultCommitSilence,
-            restoreDelay: value(.restoreDelay) ?? Settings.defaultRestoreDelay
+            restoreDelay: value(.restoreDelay) ?? Settings.defaultRestoreDelay,
+            minSpeech: value(.minSpeech) ?? Settings.defaultMinSpeech
         )
     }
 
@@ -81,7 +88,7 @@ public struct Settings: Codable, Equatable, Sendable {
 
     /// The segmenter configuration these settings produce.
     public var segmenterConfig: SegmenterConfig {
-        SegmenterConfig(previewInterval: previewRate.rawValue, commitSilence: commitSilence)
+        SegmenterConfig(previewInterval: previewRate.rawValue, commitSilence: commitSilence, minSpeech: minSpeech)
     }
 }
 
