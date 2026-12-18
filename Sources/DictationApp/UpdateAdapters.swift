@@ -58,7 +58,7 @@ struct GitHubUpdateSource: UpdateSource {
 /// priority. Contract with the script: all output (compiler log) goes to
 /// stdout/stderr; on success the last line is `APP_PATH=<path to the signed .app>`.
 struct ScriptAppBuilder: AppBuilder {
-    func build(tag: String) async -> BuildResult {
+    func build(tag: String, progress: @escaping @Sendable (UpdateProgress) -> Void) async -> BuildResult {
         let script = AppPaths.sourceDirectory.appendingPathComponent("scripts/update.sh").path
         guard FileManager.default.fileExists(atPath: script) else {
             return .failure(log: "Build script not found: \(script)")
@@ -90,7 +90,23 @@ struct ScriptAppBuilder: AppBuilder {
                     continuation.resume(returning: .failure(log: "Could not start the build: \(error)"))
                     return
                 }
-                let data = pipe.fileHandleForReading.readDataToEndOfFile()
+                // Read the output as it comes, so the progress can follow the build.
+                let handle = pipe.fileHandleForReading
+                var data = Data()
+                var pending = Data()
+                var parser = UpdateProgressParser()
+                while true {
+                    let chunk = handle.availableData
+                    if chunk.isEmpty { break }   // end of output: the script has finished
+                    data.append(chunk)
+                    pending.append(chunk)
+                    // SwiftPM may end status lines with \r instead of \n.
+                    while let end = pending.firstIndex(where: { $0 == 0x0A || $0 == 0x0D }) {
+                        let line = String(decoding: pending[pending.startIndex..<end], as: UTF8.self)
+                        pending.removeSubrange(pending.startIndex...end)
+                        if let update = parser.consume(Substring(line)) { progress(update) }
+                    }
+                }
                 process.waitUntilExit()
                 let log = String(decoding: data, as: UTF8.self)
                 if process.terminationStatus == 0,

@@ -15,10 +15,7 @@ struct UpdateView: View {
             case .failed(_, let log):
                 failure(log: log)
             case .building:
-                HStack(spacing: 12) {
-                    ProgressView()
-                    Text(L10n.text("update.building"))
-                }
+                building(model.updateProgress ?? UpdateProgress(phase: .preparing))
             case .waitingForRecordingToStop:
                 Text(L10n.text("update.waiting"))
             case .installed:
@@ -34,6 +31,20 @@ struct UpdateView: View {
         }
         .padding(20)
         .frame(width: 560, height: 420)
+    }
+
+    /// A rough bar: the step name, and while compiling the share of compile steps done.
+    private func building(_ progress: UpdateProgress) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L10n.text("update.building"))
+            ProgressView(value: progress.overall)
+            HStack {
+                Text(UpdateProgressText.step(progress)).foregroundStyle(.secondary)
+                Spacer()
+                Text(UpdateProgressText.percent(progress)).monospacedDigit().foregroundStyle(.secondary)
+            }
+            .font(.callout)
+        }
     }
 
     private func failure(log: String) -> some View {
@@ -67,5 +78,18 @@ struct UpdateView: View {
             savedNote = L10n.text("update.logSaved")
         }
     }
+}
+/// German wording for update progress, shared by the window and the menu.
+enum UpdateProgressText {
+    static func step(_ p: UpdateProgress) -> String {
+        switch p.phase {
+        case .preparing: return L10n.text("update.step.preparing")
+        case .compiling: return L10n.text("update.step.compiling")
+        case .finishing: return L10n.text("update.step.finishing")
+        case .installing: return L10n.text("update.step.installing")
+        }
+    }
+
+    static func percent(_ p: UpdateProgress) -> String { "\(Int((p.overall * 100).rounded())) %" }
 }
 #endif

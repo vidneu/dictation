@@ -11,8 +11,9 @@ public protocol UpdateSource: Sendable {
 }
 
 /// Fetches the tag, builds into a staging folder and signs the app.
+/// `progress` may be called from any thread while the build runs.
 public protocol AppBuilder: Sendable {
-    func build(tag: String) async -> BuildResult
+    func build(tag: String, progress: @escaping @Sendable (UpdateProgress) -> Void) async -> BuildResult
 }
 
 /// `install` must be atomic: when it throws, the current app is untouched.
@@ -111,8 +112,11 @@ public actor Updater {
     }
 
     /// The user clicked the update item (or "Erneut versuchen"). Never starts while recording.
+    /// `progress` receives rough build progress for the update window.
     @discardableResult
-    public func startUpdate() async throws -> UpdateState {
+    public func startUpdate(
+        progress: @escaping @Sendable (UpdateProgress) -> Void = { _ in }
+    ) async throws -> UpdateState {
         if isBusy { throw UpdateError.updateInProgress }
         if await isRecording() { throw UpdateError.recordingInProgress }
         let tag: String
@@ -122,13 +126,15 @@ public actor Updater {
         }
 
         state = .building(tag: tag)
-        switch await builder.build(tag: tag) {
+        progress(UpdateProgress(phase: .preparing))
+        switch await builder.build(tag: tag, progress: progress) {
         case .failure(let log):
             state = .failed(tag: tag, log: log)
         case .success(let app):
             if await isRecording() {
                 state = .waitingForRecordingToStop(tag: tag, app: app)
             } else {
+                progress(UpdateProgress(phase: .installing))
                 install(app, tag: tag)
             }
         }

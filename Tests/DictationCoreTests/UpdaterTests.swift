@@ -27,11 +27,20 @@ private final class FakeBuilder: AppBuilder, @unchecked Sendable {
     init(_ result: BuildResult) { self.result = result }
     var built: [String] { lock.lock(); defer { lock.unlock() }; return _built }
     private func record(_ tag: String) { lock.lock(); _built.append(tag); lock.unlock() }
-    func build(tag: String) async -> BuildResult {
+    var reports: [UpdateProgress] = []
+    func build(tag: String, progress: @escaping @Sendable (UpdateProgress) -> Void) async -> BuildResult {
         record(tag)
+        for p in reports { progress(p) }
         duringBuild?()
         return result
     }
+}
+
+private final class ProgressLog: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _items: [UpdateProgress] = []
+    var items: [UpdateProgress] { lock.lock(); defer { lock.unlock() }; return _items }
+    func append(_ p: UpdateProgress) { lock.lock(); _items.append(p); lock.unlock() }
 }
 
 private struct InstallError: Error, CustomStringConvertible { var description: String { "disk full" } }
@@ -126,6 +135,23 @@ final class UpdaterTests: XCTestCase {
         XCTAssertEqual(state, .installed(tag: "v1.2.0"))
         XCTAssertEqual(builder.built, ["v1.2.0"])
         XCTAssertEqual(installer.installed, [app])
+    }
+
+    func testProgressRunsFromPreparingThroughTheBuildToInstalling() async throws {
+        let (u, builder, _) = make()
+        builder.reports = [UpdateProgress(phase: .compiling, fraction: 0.5)]
+        let seen = ProgressLog()
+        try await u.checkForUpdate()
+        _ = try await u.startUpdate { seen.append($0) }
+        XCTAssertEqual(seen.items.map(\.phase), [.preparing, .compiling, .installing])
+    }
+
+    func testNoInstallingProgressWhenTheBuildFails() async throws {
+        let (u, _, _) = make(build: .failure(log: "boom"))
+        let seen = ProgressLog()
+        try await u.checkForUpdate()
+        _ = try await u.startUpdate { seen.append($0) }
+        XCTAssertEqual(seen.items.map(\.phase), [.preparing])
     }
 
     func testBuildFailureKeepsOldAppAndReturnsFullLog() async throws {

@@ -25,6 +25,7 @@
 "menu.quit" = "Beenden";
 "menu.update.available" = "Update verfügbar (%@)";
 "menu.update.building" = "Update wird erstellt …";
+"menu.update.progress" = "Update wird erstellt … %@";
 "menu.update.waiting" = "Update wird nach der Aufnahme installiert";
 "menu.update.failed" = "Update fehlgeschlagen – Details anzeigen";
 
@@ -87,6 +88,10 @@
 "update.title" = "Update";
 "update.building" = "Update wird erstellt – das kann einige Minuten dauern.";
 "update.waiting" = "Das Update ist fertig und wird installiert, sobald die Aufnahme beendet ist.";
+"update.step.preparing" = "Vorbereiten: neue Version laden";
+"update.step.compiling" = "Programm wird übersetzt";
+"update.step.finishing" = "App wird zusammengestellt und signiert";
+"update.step.installing" = "Wird installiert";
 "update.installed" = "Update installiert. Die App startet neu.";
 "update.failed.title" = "Update fehlgeschlagen – die bisherige Version bleibt aktiv";
 "update.copyLog" = "Protokoll kopieren";

@@ -49,7 +49,8 @@ private struct MenuContent: View {
             }
             .disabled(model.isRecording)
         case .building:
-            Button(L10n.text("menu.update.building")) { model.showUpdate() }
+            Button(model.updateProgress.map { L10n.text("menu.update.progress", UpdateProgressText.percent($0)) }
+                   ?? L10n.text("menu.update.building")) { model.showUpdate() }
         case .waitingForRecordingToStop:
             Button(L10n.text("menu.update.waiting")) { model.showUpdate() }
         case .failed:

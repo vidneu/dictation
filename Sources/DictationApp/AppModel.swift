@@ -20,6 +20,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var settings: AppSettings
     @Published private(set) var modelProgress: [ModelID: Double] = [:]
     @Published private(set) var updateState: UpdateState = .idle
+    /// Rough progress of the running update build; nil when none is running.
+    @Published private(set) var updateProgress: UpdateProgress?
     @Published private(set) var storeRevision = 0      // bumps when files appear or disappear
 
     let preview = PreviewModel()
@@ -292,8 +294,15 @@ final class AppModel: ObservableObject {
         showUpdate()
         Task {
             updateState = .building(tag: "")
-            _ = try? await updater.startUpdate()
+            updateProgress = UpdateProgress(phase: .preparing)
+            _ = try? await updater.startUpdate { [weak self] progress in
+                Task { @MainActor in
+                    // A late report must not bring back a finished update's bar.
+                    if case .building = self?.updateState { self?.updateProgress = progress }
+                }
+            }
             await syncUpdateState()
+            updateProgress = nil
             if case .failed = updateState { showUpdate() }
         }
     }
