@@ -13,7 +13,8 @@ enum AppPaths {
     }
     static var modelsDirectory: URL { supportDirectory.appendingPathComponent("Models", isDirectory: true) }
     static var sourceDirectory: URL { supportDirectory.appendingPathComponent("Source", isDirectory: true) }
-    static var backupDirectory: URL { supportDirectory.appendingPathComponent("Backup", isDirectory: true) }
+    // .noindex keeps Spotlight from offering the backup copy as a second "Dictation".
+    static var backupDirectory: URL { supportDirectory.appendingPathComponent("Backup.noindex", isDirectory: true) }
     static var settingsFile: URL { supportDirectory.appendingPathComponent("settings.json") }
 }
 

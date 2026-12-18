@@ -26,12 +26,13 @@ Install the Xcode Command Line Tools, then create a self-signed code-signing cer
 
 ```bash
 scripts/build-app.sh
-open build/Dictation.app
+ditto build.noindex/Dictation.app /Applications/Dictation.app
+open /Applications/Dictation.app
 ```
 
 On first launch the setup window asks for microphone and Accessibility access and downloads the default model (about 630 MB). Settings are saved in `~/Library/Application Support/Dictation`.
 
-`scripts/check-bundle.sh build/Dictation.app` verifies the bundle (resources, `Info.plist`, signature). The app can also update itself by building a newer tag locally; the old version stays available for rollback.
+`scripts/check-bundle.sh build.noindex/Dictation.app` verifies the bundle (resources, `Info.plist`, signature). The app can also update itself by building a newer tag locally; the old version stays available for rollback.
 
 ## Tests
 

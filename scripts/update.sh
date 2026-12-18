@@ -12,7 +12,7 @@ main() {
   local root
   root="$(cd "$(dirname "$0")/.." && pwd)"
   local support="${DICTATION_SUPPORT_DIR:-$HOME/Library/Application Support/Dictation}"
-  local staging="$support/Staging/$tag"
+  local staging="$support/Staging.noindex/$tag"   # .noindex: not listed by Spotlight
 
   cd "$root"
   echo "== git fetch"

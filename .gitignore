@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 harness/clips/
 *.wav
+build.noindex/

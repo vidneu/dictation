@@ -6,7 +6,8 @@
 # Environment:
 #   SIGN_IDENTITY  certificate name in the login keychain (default "Dictation Local Signing");
 #                  use "-" for an ad-hoc signature (CI only: permissions do not survive rebuilds)
-#   OUT_DIR        where the .app is written (default ./build)
+#   OUT_DIR        where the .app is written (default ./build.noindex; the .noindex
+#                  suffix keeps Spotlight from listing this copy next to /Applications)
 #   BUNDLE_ID      bundle identifier (default de.dictation.app; keep it fixed, macOS ties
 #                  microphone and Accessibility permissions to it)
 #
@@ -17,7 +18,7 @@ APP_NAME="Dictation"
 BUNDLE_ID="${BUNDLE_ID:-de.dictation.app}"
 SIGN_IDENTITY="${SIGN_IDENTITY:-Dictation Local Signing}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT_DIR="${OUT_DIR:-$ROOT/build}"
+OUT_DIR="${OUT_DIR:-$ROOT/build.noindex}"
 VERSION="${1:-}"
 
 if [ -z "$VERSION" ]; then
