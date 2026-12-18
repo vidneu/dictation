@@ -22,8 +22,36 @@ private struct SettingBlock<Control: View>: View {
     }
 }
 
+/// A row of the "Wartung" section: label, button and German explanation.
+private struct ActionBlock<Control: View>: View {
+    let label: String
+    let help: String
+    @ViewBuilder let control: Control
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(label).font(.headline)
+                Spacer()
+                control
+            }
+            Text(help)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 struct SettingsView: View {
     @ObservedObject var model: AppModel
+    @State private var confirmRollback = false
+
+    /// The previous version kept by the last update (see ApplicationsInstaller).
+    private var hasBackup: Bool {
+        let backup = AppPaths.backupDirectory.appendingPathComponent(Bundle.main.bundleURL.lastPathComponent)
+        return FileManager.default.fileExists(atPath: backup.path)
+    }
 
     var body: some View {
         ScrollView {
@@ -88,10 +116,33 @@ struct SettingsView: View {
                         Text(String(format: "%.1f s", model.settings.restoreDelay)).monospacedDigit()
                     }
                 }
+
+                Divider()
+                maintenanceSection
             }
             .padding(24)
         }
         .frame(width: 520, height: 640)
+    }
+
+    // MARK: Maintenance (moved here from the menu bar menu)
+
+    private var maintenanceSection: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Text(L10n.text("settings.maintenance.title")).font(.title3.weight(.semibold))
+
+            ActionBlock(label: L10n.text("settings.setup.label"), help: L10n.text("settings.setup.help")) {
+                Button(L10n.text("settings.setup.button")) { model.showSetup() }
+            }
+
+            ActionBlock(label: L10n.text("settings.rollback.label"), help: L10n.text("settings.rollback.help")) {
+                Button(L10n.text("settings.rollback.button")) { confirmRollback = true }
+                    .disabled(model.isRecording || !hasBackup)
+            }
+            .confirmationDialog(L10n.text("settings.rollback.confirm"), isPresented: $confirmRollback) {
+                Button(L10n.text("settings.rollback.confirmButton"), role: .destructive) { model.rollbackUpdate() }
+            }
+        }
     }
 
     // MARK: Model picker (F11)

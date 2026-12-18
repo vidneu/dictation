@@ -22,13 +22,11 @@
 "menu.start" = "Diktat starten";
 "menu.stop" = "Diktat beenden";
 "menu.settings" = "Einstellungen …";
-"menu.setup" = "Einrichtung …";
 "menu.quit" = "Beenden";
 "menu.update.available" = "Update verfügbar (%@)";
 "menu.update.building" = "Update wird erstellt …";
 "menu.update.waiting" = "Update wird nach der Aufnahme installiert";
 "menu.update.failed" = "Update fehlgeschlagen – Details anzeigen";
-"menu.update.rollback" = "Vorherige Version wiederherstellen";
 
 /* Status */
 "status.ready" = "Bereit";
@@ -64,6 +62,15 @@
 /* Settings window */
 "settings.title" = "Einstellungen";
 "settings.section.model" = "Modell";
+"settings.maintenance.title" = "Wartung";
+"settings.setup.label" = "Einrichtung";
+"settings.setup.help" = "Öffnet noch einmal die Einrichtung: Zugriff auf Mikrofon und Bedienungshilfen sowie den Download des Sprachmodells.";
+"settings.setup.button" = "Einrichtung öffnen …";
+"settings.rollback.label" = "Vorherige Version";
+"settings.rollback.help" = "Falls nach einem Update etwas nicht mehr funktioniert, wird die zuvor installierte Version wiederhergestellt. Die App startet danach neu. Nur verfügbar, wenn ein Update installiert wurde.";
+"settings.rollback.button" = "Wiederherstellen …";
+"settings.rollback.confirmButton" = "Wiederherstellen";
+"settings.rollback.confirm" = "Vorherige Version wiederherstellen? Die App startet danach neu.";
 "settings.model.loaded" = "Geladen ✓";
 "settings.model.notLoaded" = "Nicht geladen – herunterladen";
 "settings.model.download" = "Herunterladen";

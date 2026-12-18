@@ -92,7 +92,7 @@ mdfind "kMDItemCFBundleIdentifier == 'de.dictation.app'"
 
 - At launch and every 24 hours, the app asks GitHub for the newest version tag (`v1.2.3`) whose **`linux`** CI job passed (Swift and Python tests). It reads the public API, so the repo must be public; no token is stored.
 - A newer tag shows **"Update verfügbar (x.y.z)"** in the menu. On click, `scripts/update.sh` fetches the tag into `Source/`, builds it at background priority into `Staging.noindex/` and signs it with the certificate. A build never starts while recording.
-- On success the current app moves to `Backup.noindex/`, the new one takes its place and the app restarts. **"Vorherige Version wiederherstellen"** in the menu swaps back.
+- On success the current app moves to `Backup.noindex/`, the new one takes its place and the app restarts. **Einstellungen → Wartung → Vorherige Version** swaps back.
 - On failure nothing changes: the old app keeps running and a window shows the full build log with **"Protokoll kopieren"**, **"Protokoll speichern…"** and **"Erneut versuchen"**.
 
 The macOS CI job also compiles and checks every tag, but the updater does not wait for it: GitHub's macOS runners are often cancelled for lack of capacity, and a failed build on the Mac is harmless. There is no "check now" button: quit and reopen the app to check immediately.

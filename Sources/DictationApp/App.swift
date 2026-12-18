@@ -33,8 +33,8 @@ private struct MenuContent: View {
 
         updateItems
 
+        // Setup and rollback live in the settings window, to keep this menu short.
         Button(L10n.text("menu.settings")) { model.showSettings() }
-        Button(L10n.text("menu.setup")) { model.showSetup() }
 
         Divider()
 
@@ -57,8 +57,6 @@ private struct MenuContent: View {
         case .idle, .installed:
             EmptyView()
         }
-        Button(L10n.text("menu.update.rollback")) { model.rollbackUpdate() }
-            .disabled(model.isRecording)
     }
 }
 #endif

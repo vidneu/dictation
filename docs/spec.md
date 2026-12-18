@@ -98,7 +98,7 @@ Updates are built locally on the father’s Mac, and a GitHub Actions job runs t
 2. On click (never while recording): `git fetch`, check out the tag, `swift build -c release` into a staging folder, assemble the `.app` with its `Info.plist`, sign it with the certificate. The build runs at background priority (`taskpolicy -b`) to keep Word responsive.
 3. Success: the current app is kept as a backup, the new one goes to `/Applications`, the app relaunches.
 4. Failure: the old app keeps running. A window shows “Update fehlgeschlagen – die bisherige Version bleibt aktiv” with the full build log in a scrollable field and three buttons: “Protokoll kopieren” (to clipboard), “Protokoll speichern…” (`.txt` on the Desktop) and “Erneut versuchen”. The log holds only compiler output, never dictated text.
-5. A menu item “Vorherige Version wiederherstellen” switches back to the backup.
+5. In the settings, section “Wartung”, “Vorherige Version → Wiederherstellen …” switches back to the backup (after a confirmation). “Einrichtung öffnen …” is in the same section; the menu itself only has start/stop, status, update state, settings and quit.
 
 **Expected build times (estimates, measure on the first visit)**
 
