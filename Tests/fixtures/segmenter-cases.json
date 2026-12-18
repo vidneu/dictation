@@ -4,16 +4,22 @@
   "timeline": [
    [
     "speech",
-    10
+    20
    ]
   ],
   "stop": true,
   "expected": [
    {
+    "type": "preview",
+    "at": 16,
+    "first": 0,
+    "frames": 17
+   },
+   {
     "type": "commit",
     "at": -1,
     "first": 0,
-    "frames": 10
+    "frames": 20
    }
   ]
  },
@@ -37,16 +43,22 @@
    ],
    [
     "speech",
-    10
+    20
    ]
   ],
   "stop": true,
   "expected": [
    {
+    "type": "preview",
+    "at": 46,
+    "first": 30,
+    "frames": 17
+   },
+   {
     "type": "commit",
     "at": -1,
     "first": 30,
-    "frames": 10
+    "frames": 20
    }
   ]
  },
@@ -385,14 +397,21 @@
   "timeline": [
    [
     "speech",
-    10
+    20
    ],
    [
     "silence",
     30
    ]
   ],
-  "expected": []
+  "expected": [
+   {
+    "type": "preview",
+    "at": 16,
+    "first": 0,
+    "frames": 17
+   }
+  ]
  },
  {
   "name": "commit silence 0.5 s",
@@ -1255,7 +1274,7 @@
    ],
    [
     "speech",
-    10
+    20
    ]
   ],
   "stop": true,
@@ -1417,10 +1436,16 @@
     "frames": 440
    },
    {
+    "type": "preview",
+    "at": 486,
+    "first": 470,
+    "frames": 17
+   },
+   {
     "type": "commit",
     "at": -1,
     "first": 470,
-    "frames": 10
+    "frames": 20
    }
   ]
  },
@@ -1683,6 +1708,546 @@
     "at": 515,
     "first": 212,
     "frames": 270
+   }
+  ]
+ },
+ {
+  "name": "click shorter than minimum speech is dropped",
+  "timeline": [
+   [
+    "speech",
+    4
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "expected": []
+ },
+ {
+  "name": "click dropped when stopped too",
+  "timeline": [
+   [
+    "speech",
+    4
+   ]
+  ],
+  "stop": true,
+  "expected": []
+ },
+ {
+  "name": "two clicks in one pause do not add up",
+  "timeline": [
+   [
+    "speech",
+    4
+   ],
+   [
+    "silence",
+    10
+   ],
+   [
+    "speech",
+    4
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "expected": []
+ },
+ {
+  "name": "a click does not disturb the next sentence",
+  "timeline": [
+   [
+    "speech",
+    4
+   ],
+   [
+    "silence",
+    40
+   ],
+   [
+    "speech",
+    30
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "expected": [
+   {
+    "type": "preview",
+    "at": 60,
+    "first": 44,
+    "frames": 17
+   },
+   {
+    "type": "commit",
+    "at": 107,
+    "first": 44,
+    "frames": 30
+   }
+  ]
+ },
+ {
+  "name": "no preview before minimum speech is reached",
+  "timeline": [
+   [
+    "speech",
+    30
+   ]
+  ],
+  "stop": true,
+  "config": {
+   "preview_interval": 0.2
+  },
+  "expected": [
+   {
+    "type": "preview",
+    "at": 16,
+    "first": 0,
+    "frames": 17
+   },
+   {
+    "type": "preview",
+    "at": 23,
+    "first": 0,
+    "frames": 24
+   },
+   {
+    "type": "commit",
+    "at": -1,
+    "first": 0,
+    "frames": 30
+   }
+  ]
+ },
+ {
+  "name": "minimum speech 0.3 s keeps a short word",
+  "timeline": [
+   [
+    "speech",
+    12
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "config": {
+   "min_speech": 0.3
+  },
+  "expected": [
+   {
+    "type": "commit",
+    "at": 45,
+    "first": 0,
+    "frames": 12
+   }
+  ]
+ },
+ {
+  "name": "minimum speech 0 keeps everything",
+  "timeline": [
+   [
+    "speech",
+    2
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "config": {
+   "min_speech": 0.0
+  },
+  "expected": [
+   {
+    "type": "commit",
+    "at": 35,
+    "first": 0,
+    "frames": 2
+   }
+  ]
+ },
+ {
+  "name": "rest after forced split is exempt from minimum speech",
+  "timeline": [
+   [
+    "speech",
+    440
+   ],
+   [
+    "silence",
+    12
+   ],
+   [
+    "speech",
+    15
+   ],
+   [
+    "silence",
+    40
+   ]
+  ],
+  "expected": [
+   {
+    "type": "preview",
+    "at": 16,
+    "first": 0,
+    "frames": 17
+   },
+   {
+    "type": "preview",
+    "at": 33,
+    "first": 0,
+    "frames": 34
+   },
+   {
+    "type": "preview",
+    "at": 50,
+    "first": 0,
+    "frames": 51
+   },
+   {
+    "type": "preview",
+    "at": 67,
+    "first": 0,
+    "frames": 68
+   },
+   {
+    "type": "preview",
+    "at": 84,
+    "first": 0,
+    "frames": 85
+   },
+   {
+    "type": "preview",
+    "at": 101,
+    "first": 0,
+    "frames": 102
+   },
+   {
+    "type": "preview",
+    "at": 118,
+    "first": 0,
+    "frames": 119
+   },
+   {
+    "type": "preview",
+    "at": 135,
+    "first": 0,
+    "frames": 136
+   },
+   {
+    "type": "preview",
+    "at": 152,
+    "first": 0,
+    "frames": 153
+   },
+   {
+    "type": "preview",
+    "at": 169,
+    "first": 0,
+    "frames": 170
+   },
+   {
+    "type": "preview",
+    "at": 186,
+    "first": 0,
+    "frames": 187
+   },
+   {
+    "type": "preview",
+    "at": 203,
+    "first": 0,
+    "frames": 204
+   },
+   {
+    "type": "preview",
+    "at": 220,
+    "first": 0,
+    "frames": 221
+   },
+   {
+    "type": "preview",
+    "at": 237,
+    "first": 0,
+    "frames": 238
+   },
+   {
+    "type": "preview",
+    "at": 254,
+    "first": 0,
+    "frames": 255
+   },
+   {
+    "type": "preview",
+    "at": 271,
+    "first": 0,
+    "frames": 272
+   },
+   {
+    "type": "preview",
+    "at": 288,
+    "first": 0,
+    "frames": 289
+   },
+   {
+    "type": "preview",
+    "at": 305,
+    "first": 0,
+    "frames": 306
+   },
+   {
+    "type": "preview",
+    "at": 322,
+    "first": 0,
+    "frames": 323
+   },
+   {
+    "type": "preview",
+    "at": 339,
+    "first": 0,
+    "frames": 340
+   },
+   {
+    "type": "preview",
+    "at": 356,
+    "first": 0,
+    "frames": 357
+   },
+   {
+    "type": "preview",
+    "at": 373,
+    "first": 0,
+    "frames": 374
+   },
+   {
+    "type": "preview",
+    "at": 390,
+    "first": 0,
+    "frames": 391
+   },
+   {
+    "type": "preview",
+    "at": 407,
+    "first": 0,
+    "frames": 408
+   },
+   {
+    "type": "preview",
+    "at": 424,
+    "first": 0,
+    "frames": 425
+   },
+   {
+    "type": "preview",
+    "at": 452,
+    "first": 0,
+    "frames": 453
+   },
+   {
+    "type": "forcedSplit",
+    "at": 466,
+    "first": 0,
+    "frames": 440
+   },
+   {
+    "type": "commit",
+    "at": 500,
+    "first": 452,
+    "frames": 15
+   }
+  ]
+ },
+ {
+  "name": "rest after hard cut is exempt from minimum speech",
+  "timeline": [
+   [
+    "speech",
+    470
+   ]
+  ],
+  "stop": true,
+  "expected": [
+   {
+    "type": "preview",
+    "at": 16,
+    "first": 0,
+    "frames": 17
+   },
+   {
+    "type": "preview",
+    "at": 33,
+    "first": 0,
+    "frames": 34
+   },
+   {
+    "type": "preview",
+    "at": 50,
+    "first": 0,
+    "frames": 51
+   },
+   {
+    "type": "preview",
+    "at": 67,
+    "first": 0,
+    "frames": 68
+   },
+   {
+    "type": "preview",
+    "at": 84,
+    "first": 0,
+    "frames": 85
+   },
+   {
+    "type": "preview",
+    "at": 101,
+    "first": 0,
+    "frames": 102
+   },
+   {
+    "type": "preview",
+    "at": 118,
+    "first": 0,
+    "frames": 119
+   },
+   {
+    "type": "preview",
+    "at": 135,
+    "first": 0,
+    "frames": 136
+   },
+   {
+    "type": "preview",
+    "at": 152,
+    "first": 0,
+    "frames": 153
+   },
+   {
+    "type": "preview",
+    "at": 169,
+    "first": 0,
+    "frames": 170
+   },
+   {
+    "type": "preview",
+    "at": 186,
+    "first": 0,
+    "frames": 187
+   },
+   {
+    "type": "preview",
+    "at": 203,
+    "first": 0,
+    "frames": 204
+   },
+   {
+    "type": "preview",
+    "at": 220,
+    "first": 0,
+    "frames": 221
+   },
+   {
+    "type": "preview",
+    "at": 237,
+    "first": 0,
+    "frames": 238
+   },
+   {
+    "type": "preview",
+    "at": 254,
+    "first": 0,
+    "frames": 255
+   },
+   {
+    "type": "preview",
+    "at": 271,
+    "first": 0,
+    "frames": 272
+   },
+   {
+    "type": "preview",
+    "at": 288,
+    "first": 0,
+    "frames": 289
+   },
+   {
+    "type": "preview",
+    "at": 305,
+    "first": 0,
+    "frames": 306
+   },
+   {
+    "type": "preview",
+    "at": 322,
+    "first": 0,
+    "frames": 323
+   },
+   {
+    "type": "preview",
+    "at": 339,
+    "first": 0,
+    "frames": 340
+   },
+   {
+    "type": "preview",
+    "at": 356,
+    "first": 0,
+    "frames": 357
+   },
+   {
+    "type": "preview",
+    "at": 373,
+    "first": 0,
+    "frames": 374
+   },
+   {
+    "type": "preview",
+    "at": 390,
+    "first": 0,
+    "frames": 391
+   },
+   {
+    "type": "preview",
+    "at": 407,
+    "first": 0,
+    "frames": 408
+   },
+   {
+    "type": "preview",
+    "at": 424,
+    "first": 0,
+    "frames": 425
+   },
+   {
+    "type": "preview",
+    "at": 441,
+    "first": 0,
+    "frames": 442
+   },
+   {
+    "type": "preview",
+    "at": 458,
+    "first": 0,
+    "frames": 459
+   },
+   {
+    "type": "forcedSplit",
+    "at": 466,
+    "first": 0,
+    "frames": 467
+   },
+   {
+    "type": "commit",
+    "at": -1,
+    "first": 467,
+    "frames": 3
    }
   ]
  }

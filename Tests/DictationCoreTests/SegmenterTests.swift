@@ -10,12 +10,14 @@ final class SegmenterTests: XCTestCase {
         var commitSilence: Double?
         var breathPause: Double?
         var maxUtterance: Double?
+        var minSpeech: Double?
 
         enum CodingKeys: String, CodingKey {
             case previewInterval = "preview_interval"
             case commitSilence = "commit_silence"
             case breathPause = "breath_pause"
             case maxUtterance = "max_utterance"
+            case minSpeech = "min_speech"
         }
     }
 
@@ -80,6 +82,7 @@ final class SegmenterTests: XCTestCase {
             if let v = o.commitSilence { config.commitSilence = v }
             if let v = o.breathPause { config.breathPause = v }
             if let v = o.maxUtterance { config.maxUtterance = v }
+            if let v = o.minSpeech { config.minSpeech = v }
         }
         let segmenter = Segmenter(config: config)
         var out: [Expected?] = []
@@ -111,11 +114,12 @@ final class SegmenterTests: XCTestCase {
         XCTAssertEqual(cfg.breathPause, 0.3)
         XCTAssertEqual(cfg.maxUtterance, 14.0)
         XCTAssertEqual(cfg.sampleRate, 16_000)
+        XCTAssertEqual(cfg.minSpeech, 0.5)
     }
 
     func testSharedFixtures() throws {
         let cases = try loadCases()
-        XCTAssertGreaterThanOrEqual(cases.count, 20)
+        XCTAssertGreaterThanOrEqual(cases.count, 30)
         for c in cases {
             XCTAssertEqual(run(c), c.expected.map { Optional($0) }, "case: \(c.name)")
         }
