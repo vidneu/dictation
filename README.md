@@ -18,7 +18,7 @@ The product spec is in [`docs/spec.md`](docs/spec.md) and the build plan in [`do
 | `Sources/Dictation` | The executable entry point. |
 | `Tests/` | Swift tests. `Tests/fixtures/*.json` are shared with the Python harness so both implementations behave identically. |
 | `harness/` | Linux/CUDA tool for trying models and tuning the rules without a Mac. |
-| `scripts/` | `build-app.sh`, `check-bundle.sh`, `update.sh`. |
+| `scripts/` | `build-app.sh`, `check-bundle.sh`, `update.sh`, `make-icon.py` (draws `Resources/AppIcon.icns`). |
 
 ## Build the app (macOS 14 or later, Apple silicon)
 
