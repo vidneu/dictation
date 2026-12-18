@@ -77,7 +77,7 @@ Models live in `~/Library/Application Support/<AppName>/Models/`, outside the ap
 
 ## Build, signing and updates
 
-Updates are built locally on the father’s Mac, and a GitHub Actions job checks that each version compiles before it is offered. The local build keeps signing simple and avoids Gatekeeper; the CI check catches code written on Ubuntu that doesn’t compile on macOS.
+Updates are built locally on the father’s Mac, and a GitHub Actions job runs the tests of each version before it is offered. The local build keeps signing simple and avoids Gatekeeper; if it fails, the old app keeps running and the log shows what broke.
 
 **One-time setup (in person)**
 
@@ -89,8 +89,8 @@ Updates are built locally on the father’s Mac, and a GitHub Actions job checks
 
 **CI compile check**
 
-- A GitHub Actions job runs `swift build -c release` on a macOS runner for every pushed tag `v*`. No signing, no release artifacts, no secrets.
-- The app only offers tags whose check passed (read via the GitHub commit status API).
+- For every pushed tag `v*`, GitHub Actions runs the Linux job (`swift test`, `pytest`) and a macOS job (`swift build -c release`). No signing, no release artifacts, no secrets.
+- The app only offers tags whose Linux job passed (read via the GitHub check-runs API). The macOS job is informational: its runners are often cancelled for lack of capacity, so a tag does not wait for it.
 
 **Update flow**
 

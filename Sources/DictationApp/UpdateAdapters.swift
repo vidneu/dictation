@@ -17,11 +17,13 @@ enum AppPaths {
     static var settingsFile: URL { supportDirectory.appendingPathComponent("settings.json") }
 }
 
-/// Newest tag whose GitHub Actions compile check (the `macos` job) passed.
+/// Newest tag whose GitHub Actions tests (the `linux` job) passed. The `macos`
+/// compile job is not required: its runners are often cancelled for lack of
+/// capacity, and a failed local build keeps the old app running anyway.
 struct GitHubUpdateSource: UpdateSource {
     var owner = "vidneu"
     var repo = "dictation"
-    var requiredCheck = "macos"
+    var requiredCheck = "linux"
 
     private struct Tag: Decodable { let name: String; let commit: Commit
         struct Commit: Decodable { let sha: String } }
