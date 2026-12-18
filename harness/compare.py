@@ -49,11 +49,11 @@ def corpus_wer(pairs: list[tuple[str, str]]) -> float:
 
 
 def main(argv: list | None = None) -> None:
-    from transcribe import NemoTranscriber, read_wav
+    from transcribe import make_transcriber, read_wav
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("clips", type=Path, help="folder with name.wav + name.txt pairs")
-    p.add_argument("--model", action="append", required=True, help="NeMo model name; repeat to compare")
+    p.add_argument("--model", action="append", required=True, help="nvidia/... (NeMo) or a Hugging Face Parakeet TDT repo; repeat to compare")
     args = p.parse_args(argv)
 
     clips = find_clips(args.clips)
@@ -62,7 +62,7 @@ def main(argv: list | None = None) -> None:
 
     rows = []
     for model_name in args.model:
-        model = NemoTranscriber(model_name)
+        model = make_transcriber(model_name)
         results = []
         for wav, ref in clips:
             hyp = model.transcribe(read_wav(str(wav)))

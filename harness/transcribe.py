@@ -141,6 +141,51 @@ class NemoTranscriber:
         return getattr(hyp, "text", hyp)
 
 
+class HfParakeetTranscriber:
+    """Parakeet TDT checkpoints published in Hugging Face format (e.g. moondream/parakeet-ultra),
+    run with the transformers library on CUDA. Imports lazily."""
+
+    # Fine-tunes of Parakeet v3 often ship weights only; they share v3's feature extractor and tokenizer.
+    PROCESSOR_FALLBACK = "nvidia/parakeet-tdt-0.6b-v3"
+    START_TOKEN = 8192
+    EOS_TOKEN = 3
+
+    def __init__(self, model_name: str, device: str = "cuda") -> None:
+        import torch
+        from transformers import AutoProcessor, ParakeetForTDT
+
+        try:
+            self.processor = AutoProcessor.from_pretrained(model_name)
+        except OSError:
+            self.processor = AutoProcessor.from_pretrained(self.PROCESSOR_FALLBACK)
+        self.model = ParakeetForTDT.from_pretrained(model_name).to(device).eval()
+        self.device = device
+        self._torch = torch
+
+    def transcribe(self, samples: list) -> str:
+        import numpy as np
+
+        audio = np.asarray(samples, dtype=np.float32)
+        inputs = self.processor(audio, sampling_rate=SAMPLE_RATE, return_tensors="pt").to(self.device)
+        with self._torch.inference_mode():
+            out = self.model.generate(
+                **inputs,
+                decoder_start_token_id=self.START_TOKEN,   # v3's generation_config.json; the Ultra repo ships none
+                eos_token_id=self.EOS_TOKEN,
+                pad_token_id=2,
+                suppress_tokens=[8193, 8194, 8195, 8196, 8197],
+            )
+        tokens = out.sequences if hasattr(out, "sequences") else out
+        return self.processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+
+
+def make_transcriber(model_name: str):
+    """NVIDIA checkpoints load through NeMo, everything else through transformers."""
+    if model_name.startswith("nvidia/"):
+        return NemoTranscriber(model_name)
+    return HfParakeetTranscriber(model_name)
+
+
 class SileroVad:
     """Silero VAD; same speech/no-speech decision per 512-sample frame."""
 
