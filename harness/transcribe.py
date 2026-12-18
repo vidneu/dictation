@@ -22,7 +22,8 @@ from segmenter_sim import Segmenter, SegmenterConfig
 SAMPLE_RATE = 16_000
 # Silero VAD accepts exactly 512 samples (32 ms) per call at 16 kHz.
 FRAME_SAMPLES = 512
-DEFAULT_MODEL = "nvidia/parakeet-tdt-0.6b-v3"
+DEFAULT_MODEL = "nvidia/parakeet-tdt-0.6b-v3"   # NeMo loader default
+CLI_DEFAULT_MODEL = "moondream/parakeet-ultra"   # what the command line uses unless --model is given
 
 
 class Transcriber(Protocol):
@@ -207,8 +208,8 @@ def main(argv: list | None = None) -> None:
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--wav", help="16 kHz mono 16-bit WAV file")
     src.add_argument("--mic", action="store_true", help="live microphone")
-    p.add_argument("--model", default=DEFAULT_MODEL,
-                   help="nvidia/... (NeMo) or a Hugging Face Parakeet TDT repo, e.g. moondream/parakeet-ultra")
+    p.add_argument("--model", default=CLI_DEFAULT_MODEL,
+                   help="nvidia/... (NeMo) or a Hugging Face Parakeet TDT repo, default moondream/parakeet-ultra; use nvidia/parakeet-tdt-0.6b-v3 for v3")
     p.add_argument("--vad-threshold", type=float, default=0.5)
     p.add_argument("--preview-interval", type=float, default=0.5, choices=[0.5, 1.0, 2.0])
     p.add_argument("--commit-silence", type=float, default=1.0)
