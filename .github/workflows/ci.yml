@@ -37,7 +37,7 @@ jobs:
           .venv/bin/pytest
 
   macos:
-    runs-on: macos-latest   # TODO: pin to match the Mac's Swift version (open question)
+    runs-on: macos-14   # macos-latest was cancelled for lack of runner capacity; his Mac runs the newest Swift, re-pin on visit 1 if needed
     steps:
       - uses: actions/checkout@v4
       - run: swift --version
