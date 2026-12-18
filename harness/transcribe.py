@@ -207,7 +207,8 @@ def main(argv: list | None = None) -> None:
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--wav", help="16 kHz mono 16-bit WAV file")
     src.add_argument("--mic", action="store_true", help="live microphone")
-    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--model", default=DEFAULT_MODEL,
+                   help="nvidia/... (NeMo) or a Hugging Face Parakeet TDT repo, e.g. moondream/parakeet-ultra")
     p.add_argument("--vad-threshold", type=float, default=0.5)
     p.add_argument("--preview-interval", type=float, default=0.5, choices=[0.5, 1.0, 2.0])
     p.add_argument("--commit-silence", type=float, default=1.0)
@@ -228,7 +229,7 @@ def main(argv: list | None = None) -> None:
             print("\r\033[2K", end="")
         print(text.replace("\n", "⏎"), flush=True)
 
-    pipe = Pipeline(NemoTranscriber(args.model), SileroVad(args.vad_threshold), config,
+    pipe = Pipeline(make_transcriber(args.model), SileroVad(args.vad_threshold), config,
                     on_preview=on_preview, on_commit=on_commit)
     start = time.perf_counter()
     source = mic_frames() if args.mic else frames(read_wav(args.wav))
